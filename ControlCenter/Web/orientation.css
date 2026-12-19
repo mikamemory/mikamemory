@@ -1,0 +1,79 @@
+.orientation-page{color-scheme:light dark;--bg:light-dark(#f5f6f9,#12151a);--surface:light-dark(#fff,#1b2028);--field:light-dark(#edf0f5,#12151a);--sidebar:light-dark(#f0f2f6,#171b23);--ink:light-dark(#222a36,#e7ebf1);--muted:light-dark(#606d7e,#aeb8c7);--line:light-dark(#dce2e9,#343d4a);--accent:light-dark(#365caa,#9ab9ff);--accentsoft:light-dark(#e9effb,#253653);--danger:light-dark(#9e3232,#ffaaa5);--success:light-dark(#246c4a,#89d5a5);--shadow:light-dark(0 1px 3px #25365a0a,0 1px 3px #0003);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}
+.orientation-page *{box-sizing:border-box}
+.orientation-page [hidden]{display:none!important}
+.orientation-page{margin:0;color:var(--ink);background:var(--bg);line-height:1.55}
+.orientation-page button,.orientation-page input,.orientation-page select,.orientation-page textarea{font:inherit;color:inherit}
+.orientation-page button{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:7px 12px;cursor:pointer}
+.orientation-page button:not(:disabled):hover,.orientation-page input:is([type=button],[type=submit],[type=reset]):not(:disabled):hover{border-color:var(--accent);color:var(--accent);background:var(--accentsoft)}
+.orientation-page button:focus-visible,.orientation-page input:focus-visible,.orientation-page select:focus-visible,.orientation-page textarea:focus-visible,.orientation-page summary:focus-visible,.orientation-page svg [tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.orientation-page button:disabled{opacity:.42;cursor:default}
+.orientation-page input,.orientation-page select,.orientation-page textarea{border:1px solid var(--line);background:var(--field);border-radius:8px;padding:8px 10px;min-width:0}
+.orientation-page :is(input,textarea)[readonly],.orientation-page :is(input,select,textarea):disabled,.orientation-page input:is([type=button],[type=submit],[type=reset],[type=checkbox],[type=radio]){background:var(--surface)}
+.orientation-page input:is([type=button],[type=submit],[type=reset]):not(:disabled){cursor:pointer}
+.orientation-page :is(input,select,textarea):not([readonly]):not(:disabled):focus-visible{border-color:var(--accent)}
+.orientation-page input:not([type=checkbox]):not([type=radio]),.orientation-page textarea{width:100%}
+.orientation-page input::placeholder{color:var(--muted)}
+.orientation-page h1,.orientation-page h2,.orientation-page h3,.orientation-page h4,.orientation-page p{margin:0}
+.orientation-page a{color:var(--accent)}
+.orientation-page textarea{resize:vertical}
+.orientation-page small,.orientation-page .muted{color:var(--muted)}
+.orientation-page h2{font-size:23px;letter-spacing:-.025em;line-height:1.3}
+.orientation-page h3{font-size:16px;line-height:1.4}
+.orientation-page h4{font-size:13px}
+.orientation-page .topbar{height:74px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--surface)}
+.orientation-page .brand{display:flex;gap:12px;align-items:center}
+.orientation-page .brandmark{width:36px;height:36px;border-radius:10px;background:var(--accent);color:light-dark(#fff,#18233b);display:grid;place-items:center;font-size:22px;font-weight:750}
+.orientation-page .brand h1{font-size:19px;line-height:1.2;letter-spacing:-.03em}
+.orientation-page .brand span{font-size:12px;color:var(--muted)}
+.orientation-page .headeractions{display:flex;align-items:center;gap:16px}
+.orientation-page .module-tabs{height:42px;padding:0 12px;display:flex;align-items:center;gap:8px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.orientation-page :is(.module-tabs,.section-tabs) a{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;min-height:32px;line-height:18px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted);text-decoration:none;cursor:pointer;white-space:nowrap}
+.orientation-page .module-tabs a{font-size:12px}
+.orientation-page .module-tabs a[href="/administration"]{margin-inline-start:auto}
+.orientation-page .module-tabs a[href="/administration"]::before{content:"⚙︎";font-size:18px;line-height:18px;flex:none}
+.orientation-page :is(.module-tabs,.section-tabs) a.active{background:var(--accentsoft);border-color:var(--accent);color:var(--accent);font-weight:650}
+.orientation-page :is(.module-tabs,.section-tabs) a:hover{background:var(--accentsoft);border-color:var(--accent);color:var(--accent)}
+.orientation-page{--side:var(--sidebar);--soft:var(--accentsoft);--green:var(--success);--red:var(--danger);--amber:light-dark(#885616,#edbf77);--focus:var(--accent)}
+.orientation-page .brandmark{flex:none}
+.orientation-page .module-tabs{flex:none}
+.orientation-page .module-tabs a:focus-visible,.orientation-page a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.orientation-page button,.orientation-page input:is([type=button],[type=submit],[type=reset]),.orientation-page :is(.module-tabs,.section-tabs) a{transition:background-color 120ms ease-out,border-color 120ms ease-out,filter 140ms ease-out,box-shadow 140ms ease-out,transform 140ms ease-out}
+.orientation-page button:not(:disabled):active,.orientation-page input:is([type=button],[type=submit],[type=reset]):not(:disabled):active,.orientation-page :is(.module-tabs,.section-tabs) a:active{filter:brightness(.85);box-shadow:inset 0 2px 5px #0005;transform:translateY(1px);transition:none}
+
+@media(prefers-reduced-motion:reduce){.orientation-page button,.orientation-page input:is([type=button],[type=submit],[type=reset]),.orientation-page :is(.module-tabs,.section-tabs) a{transition:none}
+.orientation-page button:not(:disabled):active,.orientation-page input:is([type=button],[type=submit],[type=reset]):not(:disabled):active,.orientation-page :is(.module-tabs,.section-tabs) a:active{transform:none}}
+
+@media(min-width:691px) and (max-width:1000px){.orientation-page .topbar{height:62px;padding:0 16px}}
+
+@media(max-width:690px){.orientation-page .topbar{height:auto;min-height:65px;padding:10px 12px}
+.orientation-page .headeractions{gap:7px;flex-wrap:wrap}}
+.orientation-page .section-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 6px 8px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.orientation-page .section-tabs a{padding:6px 12px}
+
+
+
+.orientation-page section{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:16px}
+.orientation-page h1{font-size:23px;letter-spacing:-.025em;margin-bottom:16px}
+.orientation-page h2{font-size:19px;margin:12px 0}
+.orientation-page p{margin:8px 0 16px}
+.orientation-page label{display:block;font-weight:600;margin:12px 0 5px}
+.orientation-page textarea{font:13px/1.5 ui-monospace,monospace;min-height:180px;resize:vertical}
+.orientation-page details{margin:16px 0}
+.orientation-page summary{cursor:pointer;color:var(--accent)}
+.orientation-page button{margin:8px 0}
+.orientation-page pre{background:var(--bg);padding:12px;border-radius:5px;font:13px/1.5 ui-monospace,monospace}
+.orientation-page .notice{border-left:4px solid var(--accent);padding:12px;background:var(--accentsoft);margin:12px 0}
+.orientation-page .advertisement-editor textarea{min-height:180px;white-space:pre-wrap}
+.orientation-page .advertisement-actions{display:flex;gap:8px;flex-wrap:wrap}
+.orientation-page .advertisement-editor details pre{background:var(--surface);border:1px solid var(--line)}
+.orientation-page .orientation-document{background:var(--surface);border:1px solid var(--line);white-space:pre-wrap}
+
+/* The shared Control Center owns the window and scrolling. */
+main>.orientation-page{padding:0;border:0;border-radius:0;background:transparent;line-height:1.55}
+.orientation-page .section-tabs{flex-direction:row;flex:none;gap:6px}
+.orientation-page details{padding:0;border:0}
+.orientation-page textarea{width:100%;margin:0}
+.orientation-page button,.orientation-page input{margin:0}
+.orientation-page button{margin:8px 0}
+.orientation-page pre{overflow-wrap:anywhere;white-space:pre-wrap}
+.orientation-page section{min-width:0}

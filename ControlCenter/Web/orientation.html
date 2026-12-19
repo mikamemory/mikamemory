@@ -1,0 +1,25 @@
+<article class="orientation-page">
+  <nav class="section-tabs" aria-label="Orientation" hidden></nav>
+  <section>
+    <h1>Bootstrap</h1>
+    <p class="muted" data-orientation-description hidden></p>
+    <div class="notice" data-orientation-notice hidden></div>
+    <template data-orientation-body></template>
+  </section>
+  <template data-orientation-tab><a href="#" onclick="selectOrientationTab(event, this)"></a></template>
+  <template data-orientation-unavailable><div class="notice"></div></template>
+  <template data-orientation-editor>
+    <form method="post" class="document-editor advertisement-editor" onsubmit="saveOrientation(event)">
+      <label></label>
+      <p class="muted" data-orientation-status></p>
+      <textarea name="text" rows="20"></textarea>
+      <div class="advertisement-actions">
+        <button type="submit" name="action" value="save">Save</button>
+        <button type="submit" name="action" value="reset">Reset to original</button>
+      </div>
+      <p class="muted">Saved changes are available at the next memory_initialize call. No MCP restart required.</p>
+      <details><summary>Show original</summary><pre></pre></details>
+    </form>
+  </template>
+  <template data-orientation-readonly><pre class="orientation-document"></pre></template>
+</article>

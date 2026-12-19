@@ -1,0 +1,30 @@
+<article id="usage-page" class="usage-page">
+    <h2>Usage Log</h2>
+    <form id="usage-filters" class="filter-bar" onsubmit="event.preventDefault(); applyUsageFilters()">
+        <label>Module <select name="module"></select></label>
+        <label>Tool <select name="tool"></select></label>
+        <label>Status <select name="status"></select></label>
+        <label>From <input type="date" name="start"></label>
+        <label>To <input type="date" name="end"></label>
+        <button type="submit">Apply filters</button>
+        <button type="button" class="navigation-action" onclick="showUsageOptions()">Options</button>
+    </form>
+    <section id="usage-results">
+        <p id="usage-notice" hidden></p>
+        <div class="json-table-wrap">
+            <table id="usage-table" class="usage-table">
+                <thead><tr><th>Started (UTC)</th><th>Module</th><th>Tool</th><th>Status</th><th>Duration (ms)</th><th>Host</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="navigation-bar">
+            <button type="button" id="usage-previous" onclick="moveUsagePage(-1)" hidden>Previous page</button>
+            <button type="button" id="usage-next" onclick="moveUsagePage(1)" hidden>Next page</button>
+        </div>
+        <div id="usage-raw"></div>
+    </section>
+    <section id="usage-options-panel" hidden>
+        <button type="button" onclick="closeUsageOptions()">Back to page</button>
+        <div id="usage-options-content"></div>
+    </section>
+</article>

@@ -1,0 +1,122 @@
+<article class="content-browser-page conversation-page">
+<div class="navigation-bar"><h2>Content Browser</h2><button id="sources" class="navigation-action" type="button" onclick="showContentBrowserSources(this)">Data sources</button></div>
+<div class="content-browser">
+<nav id="tree" aria-label="Explorer navigation">
+  <button id="browser-overview-button" class="navhome" type="button" onclick="showMemoryBrowserOverview(this)" disabled>⌂ Overview</button>
+  <button id="browser-tree-button" class="navhome" type="button" onclick="showMemoryBrowserTree(this)" disabled>Record tree</button>
+</nav>
+<section id="listing" aria-label="Record list" hidden>
+<div class="listhead"><div class="eyebrow" id="listSection"></div><h2 id="viewTitle">Browse</h2><p id="listHint" class="muted"></p><label for="search" class="sr-only">Find title or ID</label><input id="search" type="search" placeholder="Find title or ID…" autocomplete="off" oninput="filterContentBrowser(this)">
+<div class="resultline"><span id="resultCount" aria-live="polite"></span><button id="clear" class="plain" type="button" onclick="clearContentBrowserFilter(this)" hidden>Clear filters</button></div></div>
+<div id="list" aria-label="Matching records"></div><div class="pager"><button id="prev" type="button" onclick="previousContentBrowserPage(this)">← Previous</button><span id="page"></span><button id="next" type="button" onclick="nextContentBrowserPage(this)">Next →</button></div>
+</section>
+<section id="browser-overview" tabindex="-1" aria-labelledby="browser-overview-title" hidden>
+<div class="welcome browser-welcome">
+  <div class="eyebrow">Your personal knowledge environment</div>
+  <h2 id="browser-overview-title">What would you like to explore?</h2>
+  <p>Browse what has been remembered, follow conclusions back to their sources, or inspect the evidence behind current work. Everything here is read-only.</p>
+  <section class="browser-collection" hidden>
+    <h3>Memory</h3>
+    <div class="browser-cards">
+      <button class="browser-card" type="button" data-collection="project" onclick="browseMemoryCollection(this)" hidden>
+        <span class="browser-card-count" data-count></span>
+        <strong data-collection-title>Projects</strong>
+        <span class="browser-card-description">Browse the folders that organize Memory.</span>
+        <span class="browser-card-link" aria-hidden="true">Browse →</span>
+      </button>
+      <button class="browser-card" type="button" data-collection="episode" onclick="browseMemoryCollection(this)" hidden>
+        <span class="browser-card-count" data-count></span>
+        <strong data-collection-title>Episodes</strong>
+        <span class="browser-card-description">Recorded experiences and their evidence.</span>
+        <span class="browser-card-link" aria-hidden="true">Browse →</span>
+      </button>
+      <button class="browser-card" type="button" data-collection="knowledge" onclick="browseMemoryCollection(this)" hidden>
+        <span class="browser-card-count" data-count></span>
+        <strong data-collection-title>Knowledge topics</strong>
+        <span class="browser-card-description">Evolving conclusions and their revisions.</span>
+        <span class="browser-card-link" aria-hidden="true">Browse →</span>
+      </button>
+      <button class="browser-card" type="button" data-collection="document" onclick="browseMemoryCollection(this)" hidden>
+        <span class="browser-card-count" data-count></span>
+        <strong data-collection-title>Documents</strong>
+        <span class="browser-card-description">Stored documents and extracted text.</span>
+        <span class="browser-card-link" aria-hidden="true">Browse →</span>
+      </button>
+      <button class="browser-card" type="button" data-collection="project_state" onclick="browseMemoryCollection(this)" hidden>
+        <span class="browser-card-count" data-count></span>
+        <strong data-collection-title>Project states</strong>
+        <span class="browser-card-description">Decisions, next steps, and open questions.</span>
+        <span class="browser-card-link" aria-hidden="true">Browse →</span>
+      </button>
+      <button class="browser-card" type="button" data-collection="decision" onclick="browseMemoryCollection(this)" hidden>
+        <span class="browser-card-count" data-count></span>
+        <strong data-collection-title>Decisions</strong>
+        <span class="browser-card-description">Recorded decisions and rationale.</span>
+        <span class="browser-card-link" aria-hidden="true">Browse →</span>
+      </button>
+      <button class="browser-card" type="button" data-collection="fact" onclick="browseMemoryCollection(this)" hidden>
+        <span class="browser-card-count" data-count></span>
+        <strong data-collection-title>Facts</strong>
+        <span class="browser-card-description">Stored factual records.</span>
+        <span class="browser-card-link" aria-hidden="true">Browse →</span>
+      </button>
+      <button class="browser-card" type="button" data-collection="handoff" onclick="browseMemoryCollection(this)" hidden>
+        <span class="browser-card-count" data-count></span>
+        <strong data-collection-title>Handoffs</strong>
+        <span class="browser-card-description">Work carried between conversations.</span>
+        <span class="browser-card-link" aria-hidden="true">Browse →</span>
+      </button>
+    </div>
+  </section>
+  <section class="browser-collection" hidden>
+    <h3>Conversations</h3>
+    <div class="browser-cards">
+      <button class="browser-card" type="button" data-collection="conversation" onclick="browseMemoryCollection(this)" hidden>
+        <span class="browser-card-count" data-count></span>
+        <strong data-collection-title>Original conversations</strong>
+        <span class="browser-card-description">Stored conversation records in their original order.</span>
+        <span class="browser-card-link" aria-hidden="true">Browse →</span>
+      </button>
+      <button class="browser-card" type="button" data-collection="turn" onclick="browseMemoryCollection(this)" hidden>
+        <span class="browser-card-count" data-count></span>
+        <strong data-collection-title>Original messages</strong>
+        <span class="browser-card-description">Read exact stored turns.</span>
+        <span class="browser-card-link" aria-hidden="true">Browse →</span>
+      </button>
+      <button class="browser-card" type="button" data-collection="capture_snapshot" onclick="browseMemoryCollection(this)" hidden>
+        <span class="browser-card-count" data-count></span>
+        <strong data-collection-title>Capture snapshots</strong>
+        <span class="browser-card-description">Original imported snapshots and their coverage.</span>
+        <span class="browser-card-link" aria-hidden="true">Browse →</span>
+      </button>
+      <button class="browser-card" type="button" data-collection="capture_original" onclick="browseMemoryCollection(this)" hidden>
+        <span class="browser-card-count" data-count></span>
+        <strong data-collection-title>Original capture assets</strong>
+        <span class="browser-card-description">Stored source asset records.</span>
+        <span class="browser-card-link" aria-hidden="true">Browse →</span>
+      </button>
+      <button class="browser-card" type="button" data-collection="archive_project" onclick="browseMemoryCollection(this)" hidden>
+        <span class="browser-card-count" data-count></span>
+        <strong data-collection-title>Archive projects</strong>
+        <span class="browser-card-description">Imported project identities.</span>
+        <span class="browser-card-link" aria-hidden="true">Browse →</span>
+      </button>
+    </div>
+  </section>
+  <section class="browser-collection" hidden>
+    <h3>Other records</h3>
+    <div class="browser-cards">
+      <button class="browser-card" type="button" data-collection="mailbox_message" onclick="browseMemoryCollection(this)" hidden>
+        <span class="browser-card-count" data-count></span>
+        <strong data-collection-title>Mailbox messages</strong>
+        <span class="browser-card-description">Stored mailbox records.</span>
+        <span class="browser-card-link" aria-hidden="true">Browse →</span>
+      </button>
+    </div>
+  </section>
+  <p id="browser-empty-overview" hidden>No records to browse yet.</p>
+</div>
+</section>
+<article id="detail" tabindex="-1" aria-label="Record inspector"><div class="welcome"><h2>Explore your data</h2><p>Loading Memory…</p></div></article>
+
+</div><footer><span id="status" role="status">Connecting…</span><span class="footerend">Local session · No editing</span></footer></article>

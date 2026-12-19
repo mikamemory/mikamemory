@@ -1,0 +1,68 @@
+#!/bin/bash
+set -euo pipefail
+
+HERE="$(cd -- "$(dirname -- "$0")" && pwd -P)"
+PLATFORM="$(cd -- "$HERE/../../.." && pwd -P)"
+START="$PLATFORM/Start.command"
+ROOT="$PLATFORM"
+if [[ "$(basename -- "$PLATFORM")" == mac && -f "$PLATFORM/../requirements.txt" ]]; then
+    ROOT="$(cd -- "$PLATFORM/.." && pwd -P)"
+fi
+
+SETUP="$PLATFORM/Install.command"
+LOG="$ROOT/Logs/MikaMemory-Finder-Launcher.log"
+PYTHON="$ROOT/.venv/bin/python"
+
+dialog() {
+    /usr/bin/osascript - "$@" <<'APPLESCRIPT'
+on run argv
+    set heading to item 1 of argv
+    set explanation to item 2 of argv
+    if (count of argv) is 3 then
+        set actionLabel to item 3 of argv
+        set choice to display alert heading message explanation buttons {"Close", actionLabel} default button 2
+        return button returned of choice
+    else
+        display alert heading message explanation buttons {"OK"} default button 1
+    end if
+end run
+APPLESCRIPT
+}
+
+show_setup() {
+    /usr/bin/osascript -e 'display alert "Run install.command first." buttons {"OK"} default button 1'
+}
+
+show_log() {
+    local chosen
+    chosen="$(dialog "MikaMemory couldn’t open" "$1" 'Open Log')" || return 0
+    if [[ "$chosen" == "Open Log" ]]; then /usr/bin/open "$LOG"; fi
+}
+
+if [[ ! -f "$START" || ! -f "$SETUP" || ! -f "$ROOT/requirements.txt" ]]; then
+    dialog 'MikaMemory files are missing' \
+        'Keep MikaMemory.app beside Start.command and Install.command, inside the source folder. If files are missing, copy or extract the whole package again.'
+    exit 1
+fi
+
+if [[ ! -x "$PYTHON" ]]; then
+    show_setup
+    exit 1
+fi
+
+if ! mkdir -p "$ROOT/Logs" || ! : >"$LOG"; then
+    dialog 'MikaMemory needs a writable folder' \
+        'The launcher cannot write its log. Move the entire source folder somewhere you can edit, such as Documents, then try again.'
+    exit 1
+fi
+
+if ! /bin/bash "$START" >"$LOG" 2>&1; then
+    if grep -Fq 'The native Mac window needs Apple' "$LOG"; then
+        show_log 'Apple’s Command Line Tools are needed for the first build. Run xcode-select --install in Terminal, then open MikaMemory again.'
+    elif grep -Eq 'ModuleNotFoundError:|^Run (mac/)?Install\.command first\.' "$LOG"; then
+        show_setup
+    else
+        show_log 'The start script failed before opening Control Center. Open the log to see the error.'
+    fi
+    exit 1
+fi

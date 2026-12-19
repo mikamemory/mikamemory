@@ -1,0 +1,57 @@
+<article class="diagnostics-page">
+  <div class="navigation-bar">
+    <h2>Diagnostics</h2>
+    <button class="navigation-action action-button" type="button" onclick="refreshDiagnostics(this)">Refresh</button>
+  </div>
+  <div class="diagnostics-panels">
+    <section class="diagnostics-panel">
+      <h3 data-unit="module"></h3>
+      <p class="diagnostics-status"><strong data-unit="status"></strong> <span class="muted" data-unit="state-note"></span></p>
+      <table class="diagnostics-comparison">
+        <thead><tr><th scope="col">Item</th><th scope="col">Configured</th><th scope="col">Confirmed running</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">MCP port</th><td data-unit="configured-port"></td><td data-unit="running-port"></td></tr>
+          <tr><th scope="row">MCP endpoint</th><td data-unit="configured-endpoint"></td><td data-unit="running-endpoint"></td></tr>
+          <tr><th scope="row">Database or folder</th><td data-unit="configured-resource"></td><td data-unit="running-resource"></td></tr>
+        </tbody>
+      </table>
+      <p class="muted" data-unit="resource-check"></p>
+      <section aria-label="What to check next" aria-live="polite">
+        <p data-unit="next-automatic" hidden>Check the Unsloth database path in Memory Settings and confirm Memory itself is running.</p>
+        <p data-unit="next-automatic-restart" hidden>Restart Memory to apply its saved database selection. Automatic PromptLog capture does not have a separate service to restart.</p>
+        <p data-unit="next-disabled" hidden>This module is disabled in the installation configuration.</p>
+        <p data-unit="next-resource" hidden>Open this module's Settings and check the database or folder, then start the module again.</p>
+        <p data-unit="next-occupied" hidden>Port <strong data-unit="occupied-port"></strong> is unavailable, but this module did not answer its local health check. Check whether another process is using the port, or choose another port in Settings before starting the module.</p>
+        <p data-unit="next-not-ready" hidden>The configured port is available, but this module did not answer its local health check. Try starting it from the sidebar. If it fails again, check the module log: <code data-unit="module-log"></code>.</p>
+        <p data-unit="next-start" hidden>This module isn't listening on its configured port (<strong data-unit="start-port"></strong>). Use its Start button in the sidebar.</p>
+        <p data-unit="next-restart" hidden>The running service is using different settings from those saved above. Restart this module to apply the saved changes.</p>
+        <div data-unit="next-remote" hidden>
+          <p>The local health check passed. It doesn't test the public tunnel or the AI app's sign-in.</p>
+          <ul>
+            <li>If the public endpoint won't connect, check that the Cloudflare tunnel is healthy and its route points to the running port listed above.</li>
+            <li>If the AI app reaches MikaMemory but sign-in fails, check that it uses the public MCP endpoint and retry authorization in the AI app.</li>
+          </ul>
+        </div>
+      </section>
+    </section>
+    <section class="diagnostics-panel">
+      <h3>Process</h3>
+      <dl>
+        <dt>Confirmed PID</dt><dd data-unit="pid"></dd>
+        <dt>Launch requested (UTC)</dt><dd data-unit="launch"></dd>
+        <dt>Last checked (UTC)</dt><dd data-unit="checked"></dd>
+      </dl>
+      <p class="muted">A saved process record is not proof that the service is running.</p>
+    </section>
+    <section class="diagnostics-panel">
+      <h3>Installation</h3>
+      <dl>
+        <dt>Build</dt><dd data-unit="build"></dd>
+        <dt>Platform</dt><dd data-unit="platform"></dd>
+        <dt>Python</dt><dd data-unit="python"></dd>
+        <dt>Location</dt><dd data-unit="root"></dd>
+        <dt>cloudflared on PATH</dt><dd data-unit="cloudflared"></dd>
+      </dl>
+    </section>
+  </div>
+</article>

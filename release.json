@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "history": [
+    {
+      "version": "1.0.0",
+      "released_utc": "2026-12-18T20:29:59.392046+00:00",
+      "summary": "MikaMemory 1.0.0: the unified OO application with a browser-based Control Center and a fixed database layout.",
+      "commonlib": "Retire the Qt dependency; consolidate static web screens, common resource defaults, and editable MCP instructions in a shared SQLite catalogue. Keep deployment state separate from distributable code.",
+      "memory": "Restore the overview, content browser, context-tag timeline, and LLM Context pages; keep indexed document search and read-only generated Context History.",
+      "skills": "Preview imported documents and warnings before adding them to the collection.",
+      "tdx": "Use the single-current-task planner and readable Task Archive.",
+      "promptlog": "Browse captured conversations with integrated storage in the selected Memory archive.",
+      "workspace": "Retain a single configured workspace root; improve native folder selection and diagnostics.",
+      "library": "Retain a read-only library root with shared file defaults and clearer diagnostics."
+    }
+  ]
+}

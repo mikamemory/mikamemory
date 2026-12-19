@@ -1,0 +1,105 @@
+<article id="settings-page" class="settings-page">
+    <h2 id="settings-title"></h2>
+    <div id="settings-navigation" class="navigation-bar">
+        <button type="button" data-section-key="CONFIGURATION" onclick="settingsSection(C.TOKEN.CONFIGURATION)">Configuration</button>
+        <button type="button" data-section-key="INSTRUCTIONS" onclick="settingsSection(C.TOKEN.INSTRUCTIONS)">LLM Instructions</button>
+        <button type="button" data-section-key="TOOLS" onclick="settingsSection(C.TOKEN.TOOLS)">Tool contracts</button>
+        <button type="button" data-section-key="GUIDE" onclick="settingsSection(C.TOKEN.GUIDE)">Tool guide</button>
+        <button id="settings-save" class="navigation-action" type="submit" form="settings-form" hidden>Save Setting</button>
+    </div>
+    <p id="settings-message" class="notice" hidden></p>
+
+    <section id="settings-configuration" data-section-key="CONFIGURATION" hidden>
+        <form id="settings-form" onsubmit="event.preventDefault(); saveSettingsConfiguration()">
+            <fieldset class="setting-group">
+                <legend>Connection</legend>
+                <label><span class="form-label">Connection mode</span><select name="connection_mode" aria-label="connection_mode"></select></label>
+                <label><span class="form-label">Port</span><input name="port" type="number" aria-label="port"
+                    aria-describedby="settings-port-conflict" oninput="settingsPortEdited(this)">
+                    <small id="settings-port-conflict" class="setting-field-error" data-unit="port-conflict" role="status" hidden>Port <strong data-unit="port-conflict-value"></strong> is already in use. Choose another port and save.</small>
+                </label>
+                <label><span class="form-label">Public origin</span><input name="public_origin" type="text" aria-label="public_origin" aria-describedby="settings-public-origin-help"></label>
+                <p id="settings-public-origin-help" class="muted" data-unit="public-origin-help">Enter the HTTPS hostname (for example, <code>https://memory.example.com</code>), without <code>/mcp</code>. Use <strong>Copy endpoint</strong> below for the full URL. <a href="https://developers.cloudflare.com/tunnel/get-started/" target="_blank" rel="noopener noreferrer">Set up Cloudflare Tunnel</a>.</p>
+            </fieldset>
+            <fieldset class="setting-group">
+                <legend>Database</legend>
+                <label><span class="form-label">Database</span><select name="database" aria-label="database" aria-describedby="settings-database-help"></select></label>
+                <p id="settings-database-help" class="muted">Copy a compatible database into <code data-unit="database-folder"></code>, then reopen Settings to see it in this list. Save your selection. If the module is running, restart it to open the selected database.</p>
+                <p class="muted" data-unit="database-open" hidden>Currently open: <strong data-unit="active-database"></strong>.</p>
+                <p class="muted" data-unit="database-closed" hidden>No database is open in this module.</p>
+            </fieldset>
+            <fieldset class="setting-group">
+                <legend>Capture mode</legend>
+                <label><span class="form-label">Capture mode</span><select name="capture_mode" aria-label="capture_mode"></select></label>
+                <div class="setting-row">
+                    <label class="form-label" for="settings-unsloth-path">Unsloth database</label>
+                    <div class="path-control">
+                        <input id="settings-unsloth-path" name="unsloth_database" type="text" aria-label="unsloth_database">
+                        <button class="action-button" type="button" onclick="return settingsSelectDatabase(this)">Browse…</button>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="setting-group">
+                <legend>Folder and access</legend>
+                <div class="setting-row">
+                    <label class="form-label" for="settings-root-path">Root</label>
+                    <div class="path-control">
+                        <input id="settings-root-path" name="root" type="text" aria-label="root">
+                        <button class="action-button" type="button" id="settings-folder" onclick="return settingsSelectFolder(this)">Browse…</button>
+                    </div>
+                </div>
+                <label><span class="form-label">Allow write</span><select name="allow_write" aria-label="allow_write"><option value="true">Yes</option><option value="false">No</option></select></label>
+                <label><span class="form-label">Enable delete</span><select name="enable_delete" aria-label="enable_delete"><option value="true">Yes</option><option value="false">No</option></select></label>
+                <label><span class="form-label">Enable execute</span><select name="enable_execute" aria-label="enable_execute"><option value="true">Yes</option><option value="false">No</option></select></label>
+            </fieldset>
+        </form>
+        <div data-unit="configured-endpoint" hidden>
+            <p id="settings-endpoint-label"><strong>Configured MCP endpoint</strong></p>
+            <div class="path-control">
+                <code id="settings-endpoint" class="path-filename" aria-labelledby="settings-endpoint-label"></code>
+                <button class="action-button" type="button" data-unit="copy-endpoint" onclick="copySettingsEndpoint(this)" aria-describedby="settings-endpoint-status" disabled>Copy endpoint</button>
+            </div>
+            <p id="settings-endpoint-status" class="notice" data-unit="endpoint-status" role="status" hidden></p>
+        </div>
+        <p id="settings-resource"></p>
+        <div id="settings-notices"></div>
+    </section>
+
+    <section id="settings-instructions" data-section-key="INSTRUCTIONS" hidden>
+        <textarea id="settings-instruction-text" aria-label="LLM instructions"></textarea>
+        <button class="action-button" type="button" onclick="saveSettingsInstructions()">Save instructions</button>
+        <button class="action-button" type="button" onclick="resetSettingsInstructions()">Reset instructions</button>
+        <p id="settings-instruction-notice"></p>
+        <details><summary>Original</summary><pre id="settings-instruction-original"></pre></details>
+    </section>
+
+    <section id="settings-tools" data-section-key="TOOLS" hidden>
+        <div class="json-table-wrap">
+            <table id="settings-tool-table" class="table-fit-layout" role="table">
+                <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" class="table-fit">Tool</th><th scope="col" role="columnheader" class="table-flex">Description</th><th scope="col" role="columnheader" class="table-fit">Modified</th></tr></thead>
+                <tbody role="rowgroup"></tbody>
+            </table>
+        </div>
+        <template id="settings-tool-template">
+            <div id="settings-tool-editor">
+                <div class="inline-editor">
+                    <textarea id="settings-tool-text" aria-label="Tool description"></textarea>
+                    <div class="inline-editor-actions">
+                        <button class="action-button" type="button" onclick="saveSettingsTool()">Update</button>
+                        <button class="action-button" type="button" onclick="resetSettingsTool()">Reset</button>
+                        <button type="button" onclick="settingsSelectTool(null)">Cancel</button>
+                    </div>
+                </div>
+                <p id="settings-tool-message" role="status" hidden></p>
+                <details><summary>Original</summary><pre id="settings-tool-original"></pre></details>
+                <details><summary>Contract</summary><div id="settings-tool-contract"></div></details>
+            </div>
+        </template>
+        <p id="settings-tool-notice"></p>
+    </section>
+
+    <section id="settings-guide" data-section-key="GUIDE" hidden>
+        <pre id="settings-guide-document"></pre>
+    </section>
+    <div id="settings-raw"></div>
+</article>

@@ -1,0 +1,33 @@
+<article id="memory-search-page">
+<h2>Search</h2>
+<form id="memory-search-form" class="filter-bar" onsubmit="submitMemorySearch(event, this)">
+<label class="search-query">Query <input name="query" type="search" placeholder="Search archive"></label>
+<label>Project <select name="project_id"></select></label>
+<label>From <input name="date_from" type="date"></label>
+<label>To <input name="date_to" type="date"></label>
+<label>Results per page <input name="limit" type="number" min="1"></label>
+<button type="submit">Search</button>
+</form>
+<p id="memory-search-status" role="status"></p>
+<div id="memory-search-tools" class="navigation-bar" hidden>
+  <button type="button" aria-expanded="false" aria-controls="memory-search-overview" onclick="toggleMemorySearchAid(this)" hidden>Content overview</button>
+  <button type="button" aria-expanded="false" aria-controls="memory-search-keywords" onclick="toggleMemorySearchAid(this)" hidden>Nearby keywords</button>
+</div>
+<div class="search-maps">
+  <section id="memory-search-overview" class="search-map-card" hidden>
+    <h3>Content overview</h3><p class="muted" data-unit="summary"></p>
+    <div class="json-table-wrap"><table><thead><tr><th>Keyword</th><th>Results</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section id="memory-search-keywords" class="search-map-card" hidden>
+    <h3>Nearby keywords</h3><p class="muted" data-unit="summary" hidden></p>
+    <div class="json-table-wrap"><table><thead><tr><th>Keyword</th><th>Results</th><th>Evidence</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</div>
+<div id="memory-search-output"></div>
+<template data-unit="window-turn-actions">
+  <div>
+    <p class="notice" data-unit="shortened-turn" hidden>This turn is shortened here. Open the original revision to read the full text.</p>
+    <button type="button" data-unit="original-revision" onclick="openMemoryRecord(Number(this.dataset.revisionId))">Open original revision</button>
+  </div>
+</template>
+</article>

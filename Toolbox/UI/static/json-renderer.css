@@ -1,0 +1,10 @@
+
+.json-record .field{display:grid;grid-template-columns:minmax(105px,155px) minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line,#8884)}
+.json-record .key{font-size:.85em;color:var(--muted,currentColor);overflow-wrap:anywhere}
+.json-record .value{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.json-table{border-collapse:collapse;width:100%;font-size:12px}
+.json-table th,.json-table td{border-bottom:1px solid var(--line,#8884);padding:6px;text-align:left;overflow-wrap:anywhere;vertical-align:top}
+.json-collection{overflow:auto}.json-record details{padding:3px 0}.json-scalar{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.json-record .field:last-child{border-bottom:0}.json-record .value button{margin-left:7px}.json-record .value .field{grid-template-columns:minmax(80px,120px) minmax(0,1fr)}
+@media(max-width:1000px){.json-record .field,.json-record .value .field{grid-template-columns:1fr;gap:2px}}

@@ -1,0 +1,23 @@
+<article id="skills-documents-page" class="conversation-page">
+    <h2>Documents</h2>
+    <div class="conversation-layout">
+        <div class="conversation-sidebar">
+            <div id="skills-book-list" class="conversation-list"></div>
+        </div>
+        <div class="conversation-reader">
+            <h3 id="skills-book-title"></h3>
+            <form id="skills-search-form" onsubmit="event.preventDefault(); searchSkillsDocuments()">
+                <input name="query" type="search" placeholder="Search documents" aria-label="Search documents" required>
+                <button type="submit">Search</button>
+            </form>
+            <div id="skills-book-map" hidden>
+                <h4>Subjects</h4><p id="skills-book-subjects"></p>
+                <h4>Published description</h4><p id="skills-book-description"></p>
+                <h4>Content tags</h4><p id="skills-book-tags"></p>
+                <h4>Metadata status</h4><p id="skills-book-status"></p>
+                <div id="skills-book-sources-section" hidden><h4>Metadata sources</h4><p id="skills-book-sources"></p></div>
+            </div>
+            <div id="skills-search-results"></div>
+        </div>
+    </div>
+</article>

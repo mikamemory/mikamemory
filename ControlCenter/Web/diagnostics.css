@@ -1,0 +1,9 @@
+.diagnostics-page .diagnostics-panels{max-width:1180px}
+.diagnostics-panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:16px}
+.diagnostics-panel h3{margin-top:0}
+.diagnostics-panel :is(dl,.diagnostics-status){margin-top:0}
+.diagnostics-panel dd{margin-bottom:3px}
+.diagnostics-comparison th[scope="row"]{width:24%;background:var(--surface)}
+.diagnostics-comparison thead th:not(:first-child){width:38%}
+.diagnostics-panel table+p{margin:12px 0 0}
+@media(max-width:720px){.diagnostics-panel{padding:12px}}

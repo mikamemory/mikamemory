@@ -1,0 +1,29 @@
+.ui-shell{max-width:1160px;margin:auto;padding:clamp(16px,4vw,48px)}
+.ui-shell>header{margin-bottom:20px}
+h1,h2{line-height:1.25;overflow-wrap:anywhere}h1{font-size:clamp(24px,3vw,34px);margin:0 0 7px}h2{font-size:20px;margin:0 0 14px}
+p{margin:8px 0 16px}.muted,.empty{color:var(--muted)}
+.ui-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.ui-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(12px,3vw,26px);min-width:0}
+.json-record .field{display:grid;grid-template-columns:minmax(105px,155px) minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.json-record .key,.form-field .key{font-size:.87em;color:var(--muted);font-weight:500;overflow-wrap:anywhere}
+.json-record .value{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.json-record .field:last-child{border-bottom:0}
+.json-record .value .field{grid-template-columns:minmax(80px,120px) minmax(0,1fr)}
+.json-record .value button,.json-table td button{margin-left:7px}
+.json-table{border-collapse:collapse;width:100%;font-size:.91em}
+.json-table th,.json-table td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;overflow-wrap:anywhere;vertical-align:top}
+.json-table th{color:var(--muted);font-weight:600;background:var(--bg)}
+.json-collection{overflow:auto;max-width:100%}.json-scalar{white-space:pre-wrap;overflow-wrap:anywhere}
+.json-collection>.record{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+details{padding:4px 0}summary{cursor:pointer;overflow-wrap:anywhere}
+.json-tree details{border-left:2px solid var(--line);padding-left:12px;margin:4px 0}
+.tree-branch{margin:5px 0 5px 7px}
+.json-form{max-width:680px;display:grid;gap:15px}
+.form-field{display:grid;gap:5px}
+.form-field input:not([type=checkbox]),.form-field textarea,.form-field select{min-width:0;width:100%;padding:8px 10px;border-radius:6px}
+.form-field textarea{min-height:90px;resize:vertical}
+.form-field input[type=checkbox]{justify-self:start}
+.primary{justify-self:start;background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.form-status{overflow-wrap:anywhere}
+@media(max-width:600px){.json-record .field,.json-record .value .field{grid-template-columns:1fr;gap:2px}.ui-shell{padding:12px}.ui-panel{padding:12px}.json-table th,.json-table td{padding:7px}}

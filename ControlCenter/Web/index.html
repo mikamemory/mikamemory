@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MikaMemory Control Center</title><link rel="icon" type="image/png" sizes="96x96" href="/MikaMemory.png"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/content-browser.css"><link rel="stylesheet" href="/orientation.css"><link rel="stylesheet" href="/diagnostics.css"><script src="/constants.js" defer></script><script src="/ui.js" defer></script><script src="/web-api.js" defer></script><script src="/render.js" defer></script><script src="/content-browser.js" defer></script><script src="/memory-search.js" defer></script><script src="/orientation.js" defer></script><script src="/promptlog-conversations.js" defer></script><script src="/tdx.js" defer></script><script src="/context-tags.js" defer></script><script src="/authentication.js" defer></script><script src="/skills.js" defer></script><script src="/usage.js" defer></script><script src="/settings.js" defer></script><script src="/general.js" defer></script><script src="/diagnostics.js" defer></script><script src="/app.js" defer></script></head>
+<body><div class="shell"><aside id="sidebar"><header class="app-brand"><img src="/MikaMemory.png" width="32" height="32" alt=""><div><h1>MikaMemory</h1><p id="version"></p></div></header>
+<nav id="nav" aria-label="Control Center navigation">
+<div class="controls all">
+<button type="button" title="Start all" aria-label="Start all" onclick="window.command(C.TOKEN.START)">▶</button>
+<button type="button" title="Stop all" aria-label="Stop all" onclick="window.command(C.TOKEN.STOP)">■</button>
+<button type="button" title="Restart running servers" aria-label="Restart running servers" onclick="window.command(C.TOKEN.RESTART)">↻</button>
+</div><hr>
+<button type="button" id="nav-Authentication" data-nav-key="AUTHENTICATION" onclick="selectModule(C.PAGE.AUTHENTICATION)" class="nav-item">Authentication</button>
+<button type="button" id="nav-Usage-Log" data-nav-key="USAGE_LOG" onclick="selectModule(C.PAGE.USAGE_LOG)" class="nav-item">Usage Log</button>
+<hr>
+<div class="module" data-service="memory">
+<div class="module-top"><span class="dot">●</span>
+<button type="button" id="nav-memory" data-nav-key="MEMORY" onclick="selectModule(C.MODULE.MEMORY)" class="nav-item">Memory</button>
+</div><div class="controls">
+<button type="button" title="Start Memory" aria-label="Start Memory" id="memory-start" onclick="window.command(C.TOKEN.START, C.MODULE.MEMORY)">▶</button>
+<button type="button" title="Stop Memory" aria-label="Stop Memory" id="memory-stop" onclick="window.command(C.TOKEN.STOP, C.MODULE.MEMORY)">■</button>
+<button type="button" title="Restart Memory" aria-label="Restart Memory" id="memory-restart" onclick="window.command(C.TOKEN.RESTART, C.MODULE.MEMORY)">↻</button>
+</div><p class="module-state">Checking…</p></div>
+<div class="module" data-service="skills">
+<div class="module-top"><span class="dot">●</span>
+<button type="button" id="nav-skills" data-nav-key="SKILLS" onclick="selectModule(C.MODULE.SKILLS)" class="nav-item">Skills</button>
+</div><div class="controls">
+<button type="button" title="Start Skills" aria-label="Start Skills" id="skills-start" onclick="window.command(C.TOKEN.START, C.MODULE.SKILLS)">▶</button>
+<button type="button" title="Stop Skills" aria-label="Stop Skills" id="skills-stop" onclick="window.command(C.TOKEN.STOP, C.MODULE.SKILLS)">■</button>
+<button type="button" title="Restart Skills" aria-label="Restart Skills" id="skills-restart" onclick="window.command(C.TOKEN.RESTART, C.MODULE.SKILLS)">↻</button>
+</div><p class="module-state">Checking…</p></div>
+<div class="module" data-service="tdx">
+<div class="module-top"><span class="dot">●</span>
+<button type="button" id="nav-tdx" data-nav-key="TDX" onclick="selectModule(C.MODULE.TDX)" class="nav-item">TDX</button>
+</div><div class="controls">
+<button type="button" title="Start TDX" aria-label="Start TDX" id="tdx-start" onclick="window.command(C.TOKEN.START, C.MODULE.TDX)">▶</button>
+<button type="button" title="Stop TDX" aria-label="Stop TDX" id="tdx-stop" onclick="window.command(C.TOKEN.STOP, C.MODULE.TDX)">■</button>
+<button type="button" title="Restart TDX" aria-label="Restart TDX" id="tdx-restart" onclick="window.command(C.TOKEN.RESTART, C.MODULE.TDX)">↻</button>
+</div><p class="module-state">Checking…</p></div>
+<div class="module" data-service="promptlog">
+<div class="module-top"><span class="dot">●</span>
+<button type="button" id="nav-promptlog" data-nav-key="PROMPTLOG" onclick="selectModule(C.MODULE.PROMPTLOG)" class="nav-item">PromptLog</button>
+</div><div class="controls">
+<button type="button" title="Start PromptLog" aria-label="Start PromptLog" id="promptlog-start" onclick="window.command(C.TOKEN.START, C.MODULE.PROMPTLOG)">▶</button>
+<button type="button" title="Stop PromptLog" aria-label="Stop PromptLog" id="promptlog-stop" onclick="window.command(C.TOKEN.STOP, C.MODULE.PROMPTLOG)">■</button>
+<button type="button" title="Restart PromptLog" aria-label="Restart PromptLog" id="promptlog-restart" onclick="window.command(C.TOKEN.RESTART, C.MODULE.PROMPTLOG)">↻</button>
+</div><p class="module-state">Checking…</p></div>
+<div class="module" data-service="workspace">
+<div class="module-top"><span class="dot">●</span>
+<button type="button" id="nav-workspace" data-nav-key="WORKSPACE" onclick="selectModule(C.MODULE.WORKSPACE)" class="nav-item">Workspace</button>
+</div><div class="controls">
+<button type="button" title="Start Workspace" aria-label="Start Workspace" id="workspace-start" onclick="window.command(C.TOKEN.START, C.MODULE.WORKSPACE)">▶</button>
+<button type="button" title="Stop Workspace" aria-label="Stop Workspace" id="workspace-stop" onclick="window.command(C.TOKEN.STOP, C.MODULE.WORKSPACE)">■</button>
+<button type="button" title="Restart Workspace" aria-label="Restart Workspace" id="workspace-restart" onclick="window.command(C.TOKEN.RESTART, C.MODULE.WORKSPACE)">↻</button>
+</div><p class="module-state">Checking…</p></div>
+<div class="module" data-service="library">
+<div class="module-top"><span class="dot">●</span>
+<button type="button" id="nav-library" data-nav-key="LIBRARY" onclick="selectModule(C.MODULE.LIBRARY)" class="nav-item">Library</button>
+</div><div class="controls">
+<button type="button" title="Start Library" aria-label="Start Library" id="library-start" onclick="window.command(C.TOKEN.START, C.MODULE.LIBRARY)">▶</button>
+<button type="button" title="Stop Library" aria-label="Stop Library" id="library-stop" onclick="window.command(C.TOKEN.STOP, C.MODULE.LIBRARY)">■</button>
+<button type="button" title="Restart Library" aria-label="Restart Library" id="library-restart" onclick="window.command(C.TOKEN.RESTART, C.MODULE.LIBRARY)">↻</button>
+</div><p class="module-state">Checking…</p></div>
+</nav>
+</aside><div class="workspace"><header class="page-header"><div class="page-heading"><h1 id="page-title">Memory</h1><span id="work-status" class="work-status" role="status" data-pending-label="Working…"></span></div><div id="tabs" class="navigation-bar" aria-label="Module pages"></div>
+<template data-nav-key="MEMORY" data-default-page-key="ADMINISTRATION">
+    <button type="button" data-page-key="MEMORY_SEARCH" onclick="selectPage(C.PAGE.MEMORY_SEARCH)">Search</button>
+    <button type="button" data-page-key="MEMORY_CONTENT_BROWSER" onclick="selectPage(C.PAGE.MEMORY_CONTENT_BROWSER)">Content Browser</button>
+    <button type="button" data-page-key="CONTEXT_TAGS" onclick="selectPage(C.PAGE.CONTEXT_TAGS)">Context Tags</button>
+    <button type="button" data-page-key="MEMORY" onclick="selectPage(C.PAGE.MEMORY)">LLM Context</button>
+    <button type="button" class="navigation-right" data-page-key="MEMORY_CONTENT_MAP" onclick="selectPage(C.PAGE.MEMORY_CONTENT_MAP)">Content Map</button>
+    <button type="button" class="navigation-right" data-page-key="DIAGNOSTICS" onclick="selectPage(C.PAGE.DIAGNOSTICS)">Diagnostics</button>
+    <button type="button" class="navigation-right" data-page-key="ADMINISTRATION" onclick="selectPage(C.PAGE.ADMINISTRATION)">Settings</button>
+</template>
+<template data-nav-key="SKILLS" data-default-page-key="ADMINISTRATION">
+    <button type="button" data-page-key="SKILLS" onclick="selectPage(C.PAGE.SKILLS)">Documents</button>
+    <button type="button" data-page-key="SKILLS_IMPORT" onclick="selectPage(C.PAGE.SKILLS_IMPORT)">Import</button>
+    <button type="button" class="navigation-right" data-page-key="SKILLS_CONTENT_MAP" onclick="selectPage(C.PAGE.SKILLS_CONTENT_MAP)">Content Map</button>
+    <button type="button" class="navigation-right" data-page-key="DIAGNOSTICS" onclick="selectPage(C.PAGE.DIAGNOSTICS)">Diagnostics</button>
+    <button type="button" class="navigation-right" data-page-key="ADMINISTRATION" onclick="selectPage(C.PAGE.ADMINISTRATION)">Settings</button>
+</template>
+<template data-nav-key="TDX" data-default-page-key="ADMINISTRATION">
+    <button type="button" data-page-key="CURRENT_TASK" onclick="selectPage(C.PAGE.CURRENT_TASK)">Current Task</button>
+    <button type="button" data-page-key="TASK_ARCHIVE" onclick="selectPage(C.PAGE.TASK_ARCHIVE)">Task Archive</button>
+    <button type="button" class="navigation-right" data-page-key="DIAGNOSTICS" onclick="selectPage(C.PAGE.DIAGNOSTICS)">Diagnostics</button>
+    <button type="button" class="navigation-right" data-page-key="ADMINISTRATION" onclick="selectPage(C.PAGE.ADMINISTRATION)">Settings</button>
+</template>
+<template data-nav-key="PROMPTLOG" data-default-page-key="ADMINISTRATION">
+    <button type="button" data-page-key="PROMPT_LOG" onclick="selectPage(C.PAGE.PROMPT_LOG)">Conversations</button>
+    <button type="button" class="navigation-right" data-page-key="DIAGNOSTICS" onclick="selectPage(C.PAGE.DIAGNOSTICS)">Diagnostics</button>
+    <button type="button" class="navigation-right" data-page-key="ADMINISTRATION" onclick="selectPage(C.PAGE.ADMINISTRATION)">Settings</button>
+</template>
+<template data-nav-key="WORKSPACE" data-default-page-key="ADMINISTRATION">
+    <button type="button" class="navigation-right" data-page-key="DIAGNOSTICS" onclick="selectPage(C.PAGE.DIAGNOSTICS)">Diagnostics</button>
+    <button type="button" class="navigation-right" data-page-key="ADMINISTRATION" onclick="selectPage(C.PAGE.ADMINISTRATION)">Settings</button>
+</template>
+<template data-nav-key="LIBRARY" data-default-page-key="ADMINISTRATION">
+    <button type="button" class="navigation-right" data-page-key="DIAGNOSTICS" onclick="selectPage(C.PAGE.DIAGNOSTICS)">Diagnostics</button>
+    <button type="button" class="navigation-right" data-page-key="ADMINISTRATION" onclick="selectPage(C.PAGE.ADMINISTRATION)">Settings</button>
+</template>
+<template data-nav-key="GENERAL">
+    <button type="button" data-page-key="GENERAL" onclick="selectPage(C.PAGE.GENERAL)">General</button>
+</template>
+<template data-nav-key="AUTHENTICATION">
+    <button type="button" data-page-key="AUTHENTICATION" onclick="selectPage(C.PAGE.AUTHENTICATION)">Authentication</button>
+</template>
+<template data-nav-key="USAGE_LOG">
+    <button type="button" data-page-key="USAGE_LOG" onclick="selectPage(C.PAGE.USAGE_LOG)">Usage Log</button>
+</template>
+</header><p id="control-center-connection" class="notice" role="status" hidden data-presence-route="/control-center/presence" data-retry-ms="3000">Control Center disconnected. Reopen MikaMemory if it doesn’t reconnect.</p><main id="main"><p>Connecting…</p></main></div></div><footer id="statusbar" role="status">Ready</footer></body></html>

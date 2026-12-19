@@ -1,0 +1,14 @@
+<article id="general-settings-page" class="settings-page">
+    <h2>General settings</h2>
+    <fieldset class="setting-group">
+        <legend>Database storage</legend>
+        <p>Database folder: <strong data-unit="folder"></strong></p>
+        <p>Copy compatible databases into the module’s folder, then select the file under that module’s Settings → Configuration. PromptLog uses Memory’s database.</p>
+        <p class="notice" data-unit="legacy" hidden>This installation still uses its previous folders, listed below. Run <code>python -m ControlCenter migrate-databases</code> from this installation with its services stopped to copy its archives to the new layout.</p>
+        <dl>
+            <dt>Memory</dt><dd data-unit="memory"></dd>
+            <dt>Skills</dt><dd data-unit="skills"></dd>
+            <dt>TDX</dt><dd data-unit="tdx"></dd>
+        </dl>
+    </fieldset>
+</article>

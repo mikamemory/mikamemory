@@ -1,0 +1,1 @@
+Plain alphabetic terms bend automatically. Quoted phrases, explicit FTS operators, prefix/column expressions and identifiers retain exact FTS semantics. Plain search ranks all matches by stemmed BM25, preferring exact matches on ties. Matched forms describe actual text in this page, not all forms in the archive.

@@ -1,0 +1,4 @@
+# Preserve Unix launch scripts on every checkout.
+*.command text eol=lf
+*.sh text eol=lf
+/mac/MikaMemory.app/Contents/MacOS/MikaMemoryLauncher text eol=lf

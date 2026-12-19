@@ -1,0 +1,33 @@
+<article id="skills-import-page">
+    <h2>Import document</h2>
+    <p>Preview the extracted text before adding a document to Skills.</p>
+    <form id="skills-import-form" onsubmit="event.preventDefault(); previewSkillsDocument(this)">
+        <fieldset class="setting-group">
+            <legend>Document</legend>
+            <div class="setting-row">
+                <label class="form-label" for="skills-import-file">File</label>
+                <div class="path-control">
+                    <input id="skills-import-file" class="native-file-input" name="file" type="file" required tabindex="-1" onchange="skillsFileSelected(this)">
+                    <output id="skills-import-filename" class="path-filename" for="skills-import-file" data-empty-label="No file selected">No file selected</output>
+                    <button class="action-button" type="button" data-unit="file-picker" onclick="chooseSkillsFile(this.form)">Browse…</button>
+                </div>
+            </div>
+            <label><span class="form-label">Title</span><input name="title" type="text"></label>
+        </fieldset>
+        <button class="action-button" type="submit" data-unit="preview-button">Preview extraction</button>
+        <section data-unit="preview" hidden>
+            <h3>Extracted text</h3>
+            <p class="muted" data-unit="preview-info"></p>
+            <ul class="notice" data-unit="preview-warnings" hidden></ul>
+            <pre class="skills-extract-preview" tabindex="0" aria-label="Extracted text" data-unit="preview-text"></pre>
+            <div class="json-pagebar" data-unit="preview-paging" hidden>
+                <button type="button" data-unit="preview-previous" onclick="pageSkillsPreview(this.form, false)">Previous text</button>
+                <button type="button" data-unit="preview-next" onclick="pageSkillsPreview(this.form, true)">Next text</button>
+                <small data-unit="preview-range" aria-live="polite"></small>
+            </div>
+            <button type="button" class="action-button" data-unit="commit-button" onclick="commitSkillsDocument(this.form)">Add to Skills</button>
+            <button type="button" onclick="discardSkillsPreview(this.form)">Discard preview</button>
+        </section>
+    </form>
+    <div id="skills-import-result" role="status"></div>
+</article>

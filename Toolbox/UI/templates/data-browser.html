@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>$title — Browse</title><link rel="stylesheet" href="/_theme.css"><link rel="stylesheet" href="/data-browser-assets/browser.css"><link rel="stylesheet" href="/_json-renderer.css"><script defer src="/_json-renderer.js"></script><script defer src="/data-browser-assets/browser.js"></script></head>
+<body data-endpoint="$endpoint">
+<a class="skip" href="#detail">Skip to record</a>
+$header
+<nav class="module-tabs" aria-label="Module administration">$navigation</nav>
+<main id="workspace">
+<nav id="tree" aria-label="Explorer navigation"></nav>
+<section id="listing" aria-label="Record list" hidden>
+<div class="listhead"><div class="eyebrow" id="listSection"></div><h2 id="viewTitle">Browse</h2><p id="listHint" class="muted"></p><label for="search" class="sr-only">Search records</label><input id="search" type="search" placeholder="Search records…" autocomplete="off">
+<div class="resultline"><span id="resultCount" aria-live="polite"></span><button id="clear" class="plain" type="button" hidden>Clear filters</button></div></div>
+<div id="list" aria-label="Matching records"></div><div class="pager"><button id="prev" type="button">← Previous</button><span id="page"></span><button id="next" type="button">Next →</button></div>
+</section>
+<article id="detail" tabindex="-1" aria-label="Record inspector"><div class="welcome"><h2>Explore your data</h2><p>Loading the record tree…</p></div></article>
+</main><footer><span id="status" role="status">Connecting…</span><span class="footerend">Local session · No editing</span></footer>
+</body></html>

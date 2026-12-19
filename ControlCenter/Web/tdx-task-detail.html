@@ -1,0 +1,33 @@
+<div>
+  <div data-unit="intro">
+    <small data-unit="task-meta"></small>
+    <h2 data-unit="objective"></h2>
+  </div>
+  <h4 data-unit="acceptance-label">Acceptance criteria</h4><p data-unit="acceptance"></p>
+  <h4 data-unit="scope-label">Scope</h4><p data-unit="scope"></p>
+  <progress></progress><small data-unit="progress-text"></small>
+  <h3>Task structure</h3>
+  <template data-unit="items"></template>
+  <h3 data-unit="questions-label" hidden>Questions and decisions</h3>
+  <template data-unit="questions"></template>
+  <details data-unit="history" hidden><summary>Revision history</summary><div data-unit="history-body"></div></details>
+  <details data-unit="raw" ontoggle="showUnitRaw(this)"><summary>Raw response</summary><pre></pre></details>
+  <template data-unit="item">
+    <details><summary></summary><div class="indent">
+      <h4 data-unit="acceptance-label">Acceptance criteria</h4><p data-unit="acceptance"></p>
+      <h4 data-unit="findings-label">Findings</h4><p data-unit="findings"></p>
+      <h4 data-unit="evidence-label">Evidence</h4><p data-unit="evidence"></p>
+      <template data-unit="item-questions"></template>
+      <template data-unit="children"></template>
+    </div></details>
+  </template>
+  <template data-unit="question">
+    <details><summary></summary><div>
+      <h4 data-unit="answer-label">Answer</h4><p data-unit="answer"></p>
+      <h4 data-unit="finding-label">Finding</h4><p data-unit="finding"></p>
+      <h4 data-unit="recommendation-label">Recommendation</h4><p data-unit="recommendation"></p>
+      <h4 data-unit="rationale-label">Rationale</h4><p data-unit="rationale"></p>
+      <h4 data-unit="options-label">Options</h4><p data-unit="options"></p>
+    </div></details>
+  </template>
+</div>

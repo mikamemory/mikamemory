@@ -1,0 +1,21 @@
+<article>
+  <div data-unit="archive-list">
+    <h2>Task Archive</h2>
+    <template data-unit="archive-rows"></template>
+    <p data-unit="archive-empty" hidden>No archived tasks.</p>
+    <details data-unit="archive-raw" ontoggle="showUnitRaw(this)"><summary>Raw response</summary><pre></pre></details>
+  </div>
+  <div data-unit="archive-detail" hidden>
+    <div class="notice" data-unit="restore-preview" hidden>
+      <p data-unit="restore-warning"></p>
+      <button type="button" onclick="confirmArchivedTask()">Confirm — make current task</button>
+      <button type="button" onclick="cancelArchivedTask()">Cancel</button>
+    </div>
+    <h2>Archived Task</h2>
+    <div data-unit="task-intro"></div>
+    <button type="button" onclick="selectPage(C.PAGE.TASK_ARCHIVE)">Back to Task Archive</button>
+    <button type="button" onclick="previewArchivedTask()">Make Current Task</button>
+    <div data-unit="task-detail"></div>
+  </div>
+  <template data-unit="archive-row"><div><button type="button" onclick="openArchivedTask(this)"></button><p class="muted"></p></div></template>
+</article>

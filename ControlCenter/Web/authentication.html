@@ -1,0 +1,29 @@
+<article>
+  <h2>Authentication</h2>
+  <div>
+    <p class="notice" data-unit="notice" hidden></p>
+    <h3>Remote OAuth password</h3>
+    <p data-unit="status"></p>
+    <p class="muted">Changing the remote password disconnects existing password-authorized connections. Local OAuth client credentials are unaffected.</p>
+    <form onsubmit="submitAuthenticationPassword(event, this)">
+      <input type="password" name="password" autocomplete="new-password" aria-label="New password">
+      <button type="submit" data-unit="password-action"></button>
+    </form>
+    <h3>Local OAuth credentials</h3>
+    <div class="credentials-row" data-unit="credentials" hidden>
+      <button id="local-credentials-toggle" type="button" aria-expanded="false" aria-controls="local-credentials-panel" onclick="toggleLocalCredentials(this)">Show shared local OAuth client credentials</button>
+      <div id="local-credentials-panel" hidden></div>
+    </div>
+    <h3>Module connections</h3>
+    <table>
+      <thead><tr><th>Module</th><th>MCP endpoint</th><th>Connection management</th></tr></thead>
+      <tbody data-unit="modules"></tbody>
+    </table>
+  </div>
+  <template data-unit="module-row">
+    <tr>
+      <td data-unit="module"></td><td data-unit="endpoint"></td>
+      <td><button type="button" onclick="disconnectAuthenticationModule(this)" data-unit="disconnect" hidden></button></td>
+    </tr>
+  </template>
+</article>

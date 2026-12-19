@@ -1,0 +1,71 @@
+"""LocalApplication — local vocabulary, policies, templates and anticipated errors."""
+
+from Composition.global_constants import GLB_SETTINGS_FILE, GLB_LOCAL_HOST, GLB_DOWNLOAD_ROUTE
+
+LOCAL_APP_SETTINGS_FILE = GLB_SETTINGS_FILE
+LOCAL_APP_LOCAL_HOST = GLB_LOCAL_HOST
+LOCAL_APP_DOWNLOAD_ROUTE = GLB_DOWNLOAD_ROUTE
+
+# Vocabulary and local values.
+LOCAL_APP_DATABASE_RESOURCE = 'database'
+LOCAL_APP_CLI_DESCRIPTION_PREFIX = 'Local '
+LOCAL_APP_CLI_DESCRIPTION_SUFFIX = ' application'
+LOCAL_APP_CLI_DIRECTORY = 'directory'
+LOCAL_APP_CLI_DIRECTORY_HELP = 'Explicit private experimental data directory'
+LOCAL_APP_CLI_ACTION = 'action'
+LOCAL_APP_ACTION_INIT = 'init'
+LOCAL_APP_ACTION_STDIO = 'stdio'
+LOCAL_APP_ACTION_HTTP = 'http'
+LOCAL_APP_ACTION_UI = 'ui'
+LOCAL_APP_ACTION_BACKUP = 'backup'
+LOCAL_APP_CLI_SOURCE_OPTION = '--source'
+LOCAL_APP_STATE_ROOT_KEY = 'state_root'
+LOCAL_APP_SESSION_SECONDS_KEY = 'local_session_seconds'
+LOCAL_APP_CALLBACK_HOSTS_KEY = 'oauth_callback_hosts'
+LOCAL_APP_PORT_KEY = 'port'
+LOCAL_APP_HTTP_SCHEME_PREFIX = 'http://'
+LOCAL_APP_SESSION_SCOPE_KEY = 'mm_session'
+LOCAL_APP_QUERY_STRING_KEY = 'query_string'
+LOCAL_APP_EMPTY_BYTES = b''
+LOCAL_APP_ASGI_TYPE_KEY = 'type'
+LOCAL_APP_ASGI_LIFESPAN = 'lifespan'
+LOCAL_APP_ASGI_HEADERS_KEY = 'headers'
+LOCAL_APP_ASGI_HOST_HEADER = b'host'
+LOCAL_APP_BROWSER_URL_PREFIX = 'Browser: '
+LOCAL_APP_AUTH_PROVIDER_KEY = 'auth_server_provider'
+LOCAL_APP_AUTH_OPTIONS_KEY = 'auth'
+LOCAL_APP_SLASH = '/'
+LOCAL_APP_METHOD_GET = 'GET'
+LOCAL_APP_METHOD_HEAD = 'HEAD'
+LOCAL_APP_HTTP_HOST_HEADER = 'host'
+LOCAL_APP_DOWNLOAD_GRANT_KIND = 'file-download'
+LOCAL_APP_TOKEN_PARAM = 'token'
+LOCAL_APP_HEADER_CACHE_CONTROL = 'Cache-Control'
+LOCAL_APP_CACHE_NO_STORE = 'no-store'
+LOCAL_APP_GRANT_SCOPE_KEY = 'scope'
+LOCAL_APP_GRANT_PATH_KEY = 'path'
+LOCAL_APP_GRANT_SHA256_KEY = 'sha256'
+LOCAL_APP_GRANT_BYTES_KEY = 'bytes'
+LOCAL_APP_HEADER_DISPOSITION = 'Content-Disposition'
+LOCAL_APP_ATTACHMENT_PREFIX = "attachment; filename*=UTF-8''"
+LOCAL_APP_EMPTY_TEXT = ''
+LOCAL_APP_HEADER_LENGTH = 'Content-Length'
+LOCAL_APP_CACHE_PRIVATE_NO_STORE = 'private, no-store'
+LOCAL_APP_HEADER_REFERRER_POLICY = 'Referrer-Policy'
+LOCAL_APP_REFERRER_POLICY = 'no-referrer'
+LOCAL_APP_HEADER_CONTENT_TYPE_OPTIONS = 'X-Content-Type-Options'
+LOCAL_APP_CONTENT_TYPE_OPTIONS = 'nosniff'
+LOCAL_APP_HEADER_CONTENT_SECURITY_POLICY = 'Content-Security-Policy'
+LOCAL_APP_DOWNLOAD_CSP = "default-src 'none'; frame-ancestors 'none'"
+LOCAL_APP_HEADER_SHA256 = 'X-Content-SHA256'
+
+# Templates.
+LOCAL_APP_TEMPLATE_HOST_PORT = '{0}:{1}'
+LOCAL_APP_TEMPLATE_DOWNLOAD_ROUTE = '{0}/{{token}}'
+
+# Anticipated errors.
+LOCAL_APP_ERR_BACKUP_DESTINATION = 'Supply backup destination with --source.'
+LOCAL_APP_ERR_SOURCE_REQUIRED = 'Supply --source.'
+LOCAL_APP_ERR_UNEXPECTED_SOURCE = 'This maintenance action takes no source.'
+LOCAL_APP_ERR_FORBIDDEN_HOST = 'Forbidden host'
+LOCAL_APP_ERR_SOURCE_CHANGED = 'Source changed.'

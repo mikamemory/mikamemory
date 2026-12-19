@@ -1,0 +1,25 @@
+<article class="conversation-page">
+  <h2>Conversations</h2>
+  <div class="conversation-layout">
+    <div class="conversation-sidebar">
+      <input placeholder="Find conversation" aria-label="Find conversation" data-unit="filter" oninput="filterPromptLog(this)">
+      <div class="conversation-list" data-unit="list">
+        <button type="button" data-unit="latest-list" onclick="pagePromptLog(this)" data-page="latest-list" hidden>Back to latest</button>
+        <template data-unit="conversation-slot"></template>
+        <p class="muted" data-unit="no-matches" hidden>No matching conversations on this page.</p>
+        <button type="button" data-unit="older-list" onclick="pagePromptLog(this)" data-page="older-list" hidden>Older conversations</button>
+      </div>
+    </div>
+    <div class="conversation-reader" data-unit="reader">
+      <p class="muted" data-unit="select-hint" hidden>Select a conversation to read its messages.</p>
+      <p class="muted" data-unit="empty-hint" hidden>No conversations recorded yet.</p>
+      <h3 data-unit="title" hidden></h3>
+      <button type="button" data-unit="latest-messages" onclick="pagePromptLog(this)" data-page="latest-messages" hidden>Latest messages</button>
+      <button type="button" data-unit="older-messages" onclick="pagePromptLog(this)" data-page="older-messages" hidden>Older messages</button>
+      <template data-unit="message-slot"></template>
+      <details data-unit="metadata" hidden><summary>Conversation metadata</summary><div data-unit="metadata-body"></div></details>
+    </div>
+  </div>
+  <template data-unit="conversation"><div><button type="button" onclick="openPromptLogConversation(this)"></button><small></small></div></template>
+  <template data-unit="message"><div class="message"><strong></strong><small></small><p></p></div></template>
+</article>

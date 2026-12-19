@@ -1,0 +1,59 @@
+<article>
+  <h2>Memory · Context Tags</h2>
+  <div class="navigation-bar">
+    <button type="button" aria-pressed="true" data-unit="records-nav" onclick="showContextTagsView('records')">Context tags</button>
+    <button type="button" aria-pressed="false" data-unit="timeline-nav" onclick="showContextTagsView('timeline')">Timeline</button>
+  </div>
+  <section data-unit="context-timeline" hidden>
+    <h3>Tag timeline</h3>
+    <p class="muted">See when each tag appears in the archive. A record counts once per word.</p>
+    <form class="filter-bar" onsubmit="changeContextTimeline(event)">
+      <label>Date <select name="date_basis"><option value="source">Source date</option><option value="created">Created / imported</option></select></label>
+      <label>Group by <select name="period"><option value="month">Month</option><option value="week">Week</option></select></label>
+      <label>Show <select name="measure"><option value="count">Records</option><option value="share">Share of records</option></select></label>
+      <label>Minimum records <input name="minimum" type="number" min="1" value="10" required></label>
+      <label>Order <select name="order"><option value="frequency">Most frequent first</option><option value="first">First appearance</option></select></label>
+      <button type="submit">Apply</button>
+    </form>
+    <p class="muted" role="status" data-unit="timeline-status"></p>
+    <div class="json-pagebar" data-unit="timeline-pages" hidden>
+      <button type="button" data-unit="timeline-prev" onclick="pageContextTimeline(-1)">Previous words</button>
+      <button type="button" data-unit="timeline-next" onclick="pageContextTimeline(1)">Next words</button>
+    </div>
+    <div class="json-table-wrap" data-unit="timeline-table" hidden>
+      <table class="json-table context-timeline-table">
+        <thead><tr data-unit="timeline-head"><th scope="col">Word</th><th scope="col">Total</th></tr></thead>
+        <tbody data-unit="timeline-rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <div data-unit="context-results">
+    <button type="button" onclick="refreshContextTags()">Refresh</button>
+    <p data-unit="word-filter" hidden>Showing records tagged <strong></strong>.
+      <button type="button" onclick="clearContextTagWord()">Clear word filter</button></p>
+    <div class="json-envelope">
+      <h3 data-unit="item-count"></h3>
+      <p class="muted" data-unit="empty" hidden>No entries.</p>
+      <div class="json-collection">
+        <div class="json-pagebar" data-unit="page-controls" hidden>
+          <small data-unit="page-info"></small>
+          <button type="button" data-unit="previous-display" data-page="-1" onclick="pageContextTags(this)">Previous displayed rows</button>
+          <button type="button" data-unit="next-display" data-page="1" onclick="pageContextTags(this)">Next displayed rows</button>
+        </div>
+        <div class="json-table-wrap" data-unit="table-wrap">
+          <table class="json-table"><thead><tr data-unit="head"></tr></thead><tbody data-unit="rows"></tbody></table>
+        </div>
+      </div>
+      <details data-unit="metadata"><summary>Response metadata</summary><div data-unit="metadata-body"></div></details>
+    </div>
+    <details data-unit="raw" ontoggle="showUnitRaw(this)"><summary>Raw response</summary><pre></pre></details>
+    <button type="button" data-unit="next" onclick="nextContextTags()" hidden>Next page</button>
+  </div>
+  <template data-unit="timeline-period"><th scope="col"><span></span><small></small></th></template>
+  <template data-unit="timeline-row"><tr><th scope="row"><button type="button" onclick="showContextTagWord(this)"></button></th><td></td></tr></template>
+  <template data-unit="timeline-cell"><td></td></template>
+  <template data-unit="column"><th></th></template>
+  <template data-unit="row"><tr onclick="toggleExpandableRow(event, this)" onkeydown="keyExpandableRow(event, this)"></tr></template>
+  <template data-unit="cell"><td><span class="json-cell"></span></td></template>
+  <template data-unit="detail"><tr class="expanded-table-detail"><td></td></tr></template>
+</article>

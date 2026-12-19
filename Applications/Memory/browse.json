@@ -1,0 +1,208 @@
+{
+  "root": "Memory",
+  "endpoint": "/memory/browse/",
+  "tree": {
+    "id": "id",
+    "title": "display_title",
+    "parent": "parent_id",
+    "folder": {
+      "field": "type",
+      "value": "project"
+    },
+    "children": "has_children",
+    "hidden": "hidden",
+    "type": "type"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "shape": "record"
+    },
+    {
+      "id": "children",
+      "title": "Contents",
+      "shape": "records",
+      "kinds": [
+        "record",
+        "revision"
+      ],
+      "when": "has_children"
+    },
+    {
+      "id": "body",
+      "title": "Full text",
+      "shape": "text",
+      "kinds": [
+        "record",
+        "revision"
+      ],
+      "when": "has_more_body"
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "shape": "records",
+      "kinds": [
+        "record",
+        "revision"
+      ],
+      "source": {
+        "provider": "reference_index",
+        "where": "source_record_revision_id=?",
+        "args": [
+          "record_revision_id"
+        ],
+        "order": "record_relation_id IS NULL,position,record_relation_id,target_id"
+      },
+      "identity": "target_id",
+      "heading": "target_title"
+    },
+    {
+      "id": "referenced_by",
+      "title": "Referenced by",
+      "shape": "records",
+      "source": {
+        "provider": "reference_index",
+        "where": "target_id IN (?,?)",
+        "args": [
+          "incoming_record_id",
+          "incoming_revision_id"
+        ],
+        "order": "source_current DESC,source_record_revision_id DESC,record_relation_id,target_id"
+      },
+      "identity": "source_record_revision_id",
+      "heading": "source_title"
+    },
+    {
+      "id": "revisions",
+      "title": "History",
+      "shape": "records",
+      "kinds": [
+        "record",
+        "revision"
+      ],
+      "source": {
+        "provider": "record_info",
+        "where": "record_id=?",
+        "args": [
+          "record_id"
+        ],
+        "order": "revision DESC"
+      },
+      "identity": "record_revision_id",
+      "heading": "title"
+    },
+    {
+      "id": "assets",
+      "title": "Assets",
+      "shape": "records",
+      "kinds": [
+        "record",
+        "revision"
+      ],
+      "source": {
+        "provider": "asset_info",
+        "where": "record_revision_id=?",
+        "args": [
+          "record_revision_id"
+        ],
+        "order": "record_asset_id"
+      },
+      "identity": "record_asset_id",
+      "heading": "role"
+    },
+    {
+      "id": "provenance",
+      "title": "Import provenance",
+      "shape": "records",
+      "kinds": [
+        "record",
+        "revision"
+      ],
+      "source": {
+        "provider": "import_provenance_view",
+        "where": "source_record_revision_id=?",
+        "args": [
+          "record_revision_id"
+        ],
+        "order": "position,import_provenance_id"
+      },
+      "identity": "target_id",
+      "heading": "target_title"
+    },
+    {
+      "id": "provenance_backlinks",
+      "title": "Imported source of",
+      "shape": "records",
+      "kinds": [
+        "record",
+        "revision"
+      ],
+      "source": {
+        "provider": "import_provenance_view",
+        "where": "target_id IN (?,?)",
+        "args": [
+          "record_id",
+          "record_revision_id"
+        ],
+        "order": "import_provenance_id"
+      },
+      "identity": "source_record_revision_id",
+      "heading": "source_title"
+    },
+    {
+      "id": "metadata",
+      "title": "Stored fields",
+      "shape": "record"
+    }
+  ],
+  "links": [
+    "first_turn_record_id",
+    "last_turn_record_id",
+    "record_revision_id",
+    "record_id",
+    "target_id",
+    "source_record_id",
+    "parent_id"
+  ],
+  "display": {
+    "title": [
+      "title",
+      "display_title",
+      "role"
+    ],
+    "identity": [
+      "open_id",
+      "id"
+    ],
+    "body": "body",
+    "body_length": "body_chars",
+    "preview_fields": [
+      "body",
+      "context",
+      "reference"
+    ],
+    "hidden_fields": [
+      "open_id"
+    ],
+    "default_section": {
+      "field": "type",
+      "value": "conversation",
+      "section": "children"
+    },
+    "record_identity": "record_id",
+    "record_parent": "parent_id",
+    "record_children": "has_children",
+    "record_title": [
+      "title",
+      "display_title",
+      "role"
+    ],
+    "row_label_fields": [
+      "speaker",
+      "position"
+    ],
+    "body_section": "body"
+  }
+}
