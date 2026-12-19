@@ -20,24 +20,22 @@ Start with **Memory**. It's the only service you need for the example below.
 
 You'll need an AI app that supports the Model Context Protocol (MCP) over HTTP with OAuth sign-in. Check where the app connects from. Even if you use it in a browser on your computer, the connection may come from the provider's cloud.
 
-### 1. Install MikaMemory
+### 1. Run MikaMemory from source
 
-Choose the installer for your computer from the [GitHub Releases page](https://github.com/redcarnary/MikaMemory/releases).
+On GitHub, choose **Code → Download ZIP** and extract the whole folder to a local, writable location. If you cloned the repository instead, use that folder. You need **Python 3.12 or newer**. Leave the launchers in their platform folders; the app code and `requirements.txt` are shared.
 
-| Computer | Installer | What to do |
+| Computer | Run once to set up | Open MikaMemory |
 | --- | --- | --- |
-| Windows x64 | `MikaMemory-Windows-x64-Setup.exe` | Run Setup, then open MikaMemory from the Start menu. |
-| Mac with Apple silicon | `MikaMemory-Apple-Silicon.dmg` | Open the disk image, drag MikaMemory into Applications, then open it there. |
+| Windows x64 | Run `win/Install.cmd`. | Double-click `win/MikaMemory.exe`. |
+| Mac with Apple silicon | From the source folder, run `bash mac/Install.command` in Terminal. | Double-click `mac/MikaMemory.app` in Finder. |
 
-Intel Macs aren't supported. The Windows installer is unsigned and the Mac app isn't notarized, so your operating system may show a warning. Verify the download source before opening it.
+On Mac, the source launcher needs Apple's Command Line Tools to build its window on first launch. If they are missing, run `xcode-select --install` in Terminal and wait for setup to finish. Intel Macs aren't supported.
 
-**Running from source instead?** Keep the repository together. With Python 3.12 or newer, run `mac/Install.command` on Mac or `win/Install.cmd` on Windows once. Then open `mac/MikaMemory.app` or `win/MikaMemory.exe` respectively. The Mac source launcher also needs Apple’s Command Line Tools on its first build. Do not move the launchers out of their platform folders.
-
-For a source installation, `Databases/` and `settings.json` live in the source root. The backup locations below apply to the bundled installers.
+The source download doesn't include Python or the bundled installers. If bundled builds are published, they'll appear under [GitHub Releases](https://github.com/mikamemory/mikamemory/releases).
 
 ### 2. Set up sign-in
 
-MikaMemory opens **Control Center** in your browser.
+The launcher opens **Control Center**. The Mac source launcher uses its own window; on Windows, Control Center uses a compatible browser in app mode.
 
 1. Select **Authentication**.
 2. Under **Remote OAuth password**, set a password and keep it somewhere safe. Do this even if you're connecting locally. It also unlocks the local client credentials.
@@ -63,7 +61,7 @@ You'll need a Cloudflare account, a domain on Cloudflare and a computer that can
 
 1. In **Memory → Settings → Configuration**, note the port. Choose public connection mode and set **Public origin** to your HTTPS hostname, for example `https://memory.example.com`. Leave off `/mcp`. Save and start or restart Memory.
 2. Follow [Cloudflare's tunnel setup guide](https://developers.cloudflare.com/tunnel/get-started/) to create a named tunnel and run `cloudflared` on the same computer. Keep its installation token private. Check that the tunnel is healthy.
-3. [Route the hostname](https://developers.cloudflare.com/tunnel/concepts/routing/) to Memory's local HTTP address. For example, use `http://127.0.0.1:9005` if Memory uses port 9005. Route the whole hostname so OAuth discovery and sign-in can work. Leave the public Host header intact.
+3. [Route the hostname](https://developers.cloudflare.com/tunnel/concepts/routing/) to Memory's local HTTP address. A fresh install defaults to `http://127.0.0.1:9011`; use the port shown in your Memory settings if it differs. Route the whole hostname so OAuth discovery and sign-in can work. Leave the public Host header intact.
 4. In Control Center, select **Copy endpoint** under **Configured MCP endpoint**. Add the full URL, such as `https://memory.example.com/mcp`, to your AI app. Complete MikaMemory's sign-in using the password you set earlier.
 5. Try the two chats below. A healthy tunnel confirms the route is up. The example checks that your assistant can save and retrieve a record.
 
@@ -107,16 +105,16 @@ Open **Memory → Search**, enter **Blue Lantern** and select **Search**. Choose
 
 Each service has its own connection. Start with the ones you want your assistant to use.
 
-| Service | Something to try |
-| --- | --- |
-| **Memory** | “Find the first time we discussed this idea. What changed after that?” |
-| **Skills** | “Search the manuals I imported and show me the passage that explains this setting.” |
-| **TDX** | “What are we trying to finish, which questions are still open, and how will we know we're done?” |
-| **PromptLog** | Save messages sent by your assistant or capture workflow so you can search them later through Memory. |
-| **Library** | “Find the original proposal in my reference folder and read the section on costs.” Library access is read-only. |
-| **Workspace** | “Compare these two drafts and save the differences in a new file.” Workspace can also work with SQLite databases. |
+| Service | Default port | Something to try |
+| --- | ---: | --- |
+| **Memory** | 9011 | “Find the first time we discussed this idea. What changed after that?” |
+| **Skills** | 9012 | “Search the manuals I imported and show me the passage that explains this setting.” |
+| **TDX** | 9013 | “What are we trying to finish, which questions are still open, and how will we know we're done?” |
+| **PromptLog** | 9014 | Save messages through a compatible assistant or capture workflow, then search them through Memory. |
+| **Workspace** | 9015 | “Compare these two drafts and save the differences in a new file.” Workspace can also work with SQLite databases. |
+| **Library** | 9016 | “Find the original proposal in my reference folder and read the section on costs.” Library access is read-only. |
 
-In Control Center you can browse records, edit the instructions each service gives your assistant, inspect connections and check diagnostics. You can close the browser tab while the services keep running.
+In Control Center you can browse records, edit the instructions each service gives your assistant, inspect connections and check diagnostics. Closing the last Control Center window leaves your MCP services running. The local Control Center web server shuts down after about a minute.
 
 <details>
 <summary>See a task in progress and a saved conversation</summary>
@@ -141,7 +139,9 @@ Connecting Memory doesn't automatically capture every chat. Your assistant or a 
 
 ## Backups and upgrades
 
-Before updating, stop the services and Control Center, then copy the entire data folder to a safe place. On Windows, look for `Data` beside `MikaMemory.exe`. On Mac, use `~/MikaMemory`. Back up separate Library and Workspace folders too. Keep backups private because they can contain conversations and sign-in information.
+For a source installation, stop MikaMemory before backing up. From the source folder, run `bash mac/Start.command --stop` on Mac or `win\Start.cmd --stop` on Windows. The source folder contains `Databases/`, `settings.json`, and local sign-in state. Back up the folder rather than just the SQLite files, and back up any separately configured Library or Workspace folders too. Keep backups private.
+
+If you installed a bundled app instead, see the [backup and recovery guide](docs/MikaMemory-Backup-Restore-and-Upgrade.md) for its data locations and restore steps.
 
 ## Personal experience
 
