@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "history": [
     {
       "version": "1.0.0",
@@ -12,6 +12,13 @@
       "promptlog": "Browse captured conversations with integrated storage in the selected Memory archive.",
       "workspace": "Retain a single configured workspace root; improve native folder selection and diagnostics.",
       "library": "Retain a read-only library root with shared file defaults and clearer diagnostics."
+    },
+    {
+      "version": "1.1.0",
+      "summary": "Associative recall: a public user message can provoke relevant earlier memories as it is recorded.",
+      "promptlog": "Commit the message before looking for associative leads; updated editable tool defaults and optional recall settings. Add a read-only Prompt Test page to the Control Center with generated tags, full-text diagnostics, ranked results and an adjustable preview count.",
+      "memory": "Use existing context tags, titles and selective exact/word-form full-text search to return source references. No new persistent index or archive format. Derive readable labels for untitled conversation windows without changing their original titles or ranking.",
+      "commonlib": "Avoid deep SQLite parser nesting in the existing tag extractor."
     }
   ]
 }
