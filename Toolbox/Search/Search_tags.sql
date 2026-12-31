@@ -8,10 +8,17 @@ blocks AS (
  substr(u.body,o.off,4096) raw_text
  FROM offsets o JOIN units u ON u.cid=o.cid AND u.rid=o.rid
 ),
-normalized AS (
- SELECT cid,rid,role,off,n,unit_key,replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(lower(raw_text),'
+-- Split the existing punctuation substitutions so older SQLite parsers do not overflow.
+normalized_punctuation_1 AS MATERIALIZED (
+ SELECT cid,rid,role,off,n,unit_key,replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(lower(raw_text),'
 ',' '),'
-',' '),'	',' '),'"',' '),'“',' '),'”',' '),'‘',' '),'’',' '),'''',' '),'`',' '),'[',' '),']',' '),'(',' '),')',' '),'{',' '),'}',' '),'<',' '),'>',' '),',',' '),'.',' '),':',' '),';',' '),'!',' '),'?',' '),'=',' '),'*',' '),'#',' '),'|',' '),'\',' '),'/',' '),'@',' '),'…',' '),'—',' '),'–',' '),'•',' '),'→',' '),'✓',' '),'✅',' '),'❌',' '),'&',' '),'%',' '),'$',' '),'',' '),'',' '),'',' ') AS txt FROM blocks
+',' '),'	',' '),'"',' '),'“',' '),'”',' '),'‘',' '),'’',' '),'''',' '),'`',' '),'[',' '),']',' '),'(',' '),')',' '),'{',' ') AS txt FROM blocks
+),
+normalized_punctuation_2 AS MATERIALIZED (
+ SELECT cid,rid,role,off,n,unit_key,replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(txt,'}',' '),'<',' '),'>',' '),',',' '),'.',' '),':',' '),';',' '),'!',' '),'?',' '),'=',' '),'*',' '),'#',' '),'|',' '),'\',' '),'/',' ') AS txt FROM normalized_punctuation_1
+),
+normalized AS MATERIALIZED (
+ SELECT cid,rid,role,off,n,unit_key,replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(txt,'@',' '),'…',' '),'—',' '),'–',' '),'•',' '),'→',' '),'✓',' '),'✅',' '),'❌',' '),'&',' '),'%',' '),'$',' '),'',' '),'',' '),'',' ') AS txt FROM normalized_punctuation_2
 ),
 trim_start AS (
  SELECT cid,rid,role,off,n,unit_key,
