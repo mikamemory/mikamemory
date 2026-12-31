@@ -10,7 +10,7 @@ Memory holds conversations, experiences, knowledge, projects and documents. Use 
 
 Other modules may be available depending on the installation:
 
-- PromptLog: save conversation turns through prompt_save when MCP capture is enabled. Automatic Unsloth capture does not require prompt_save.
+- PromptLog: when MCP capture is enabled, save each public user message before answering and each prepared public assistant answer immediately before delivery, using the same conversation_id. User saves may return associative Memory leads. Follow useful leads via memory_document_read; ignore irrelevant ones. Automatic Unsloth capture does not require prompt_save.
 - TDX: use the current-task planner for substantial work requiring evolving understanding, continuity or verification. Discover the current undertaking with task_content_map; use task_questions, task_record, task_add_item and task_complete as needed. Creating a new undertaking archives the previous one; task_archive lists earlier tasks.
 - Skills: consult reference documents, evidence and reviews.
 - Library: read owner-selected reference files.

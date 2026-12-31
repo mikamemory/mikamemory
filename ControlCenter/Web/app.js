@@ -2,7 +2,7 @@
 const main=document.getElementById(C.ID.MAIN),nav=document.getElementById(C.ID.NAV);
 let active,renderVersion=0;
 async function perform(action){try{await withWorkIndicator(action);}catch(e){main.prepend(node(C.TAG.P,e.message,C.CLASS.NOTICE));}}
-const pages={[C.PAGE.CURRENT_TASK]:currentTask,[C.PAGE.TASK_ARCHIVE]:archive,[C.PAGE.MEMORY]:orientation,[C.PAGE.MEMORY_SEARCH]:memorySearch,[C.PAGE.MEMORY_CONTENT_BROWSER]:memoryContentBrowser,[C.PAGE.CONTEXT_TAGS]:contextTags,[C.PAGE.MEMORY_CONTENT_MAP]:async()=>showDocument(C.TEXT.CONTENT_MAP,await call(C.ROUTE.MEMORY_CONTENT_MAP,{})),[C.PAGE.SKILLS]:skills,[C.PAGE.SKILLS_IMPORT]:skillsImport,[C.PAGE.SKILLS_CONTENT_MAP]:async()=>showDocument(C.TEXT.SKILLS_CONTENT_MAP,await call(C.ROUTE.SKILLS_CONTENT_MAP)),[C.PAGE.PROMPT_LOG]:prompts,[C.PAGE.USAGE_LOG]:usage,[C.PAGE.ADMINISTRATION]:administration,[C.PAGE.DIAGNOSTICS]:diagnostics,[C.PAGE.AUTHENTICATION]:auth,[C.PAGE.GENERAL]:()=>generalSettings()};
+const pages={[C.PAGE.CURRENT_TASK]:currentTask,[C.PAGE.TASK_ARCHIVE]:archive,[C.PAGE.MEMORY]:orientation,[C.PAGE.MEMORY_SEARCH]:memorySearch,[C.PAGE.MEMORY_CONTENT_BROWSER]:memoryContentBrowser,[C.PAGE.CONTEXT_TAGS]:contextTags,[C.PAGE.MEMORY_CONTENT_MAP]:async()=>showDocument(C.TEXT.CONTENT_MAP,await call(C.ROUTE.MEMORY_CONTENT_MAP,{})),[C.PAGE.SKILLS]:skills,[C.PAGE.SKILLS_IMPORT]:skillsImport,[C.PAGE.SKILLS_CONTENT_MAP]:async()=>showDocument(C.TEXT.SKILLS_CONTENT_MAP,await call(C.ROUTE.SKILLS_CONTENT_MAP)),[C.PAGE.PROMPT_LOG]:prompts,[C.PAGE.PROMPTLOG_TEST]:promptLogTest,[C.PAGE.USAGE_LOG]:usage,[C.PAGE.ADMINISTRATION]:administration,[C.PAGE.DIAGNOSTICS]:diagnostics,[C.PAGE.AUTHENTICATION]:auth,[C.PAGE.GENERAL]:()=>generalSettings()};
 
 
 

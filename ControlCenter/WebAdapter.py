@@ -21,6 +21,8 @@ from Applications.Memory import MemoryDiagnostics
 from Applications.Skills.DocumentPage import DocumentPage
 from Applications.Skills.constants import SKILLS_IMPORT_INPUT_LIMIT,SKILLS_IMPORT_ERR_INPUT,SKILLS_CONTENT_MAP_TAG_COUNT,SKILLS_DEFAULTS
 from Applications.PromptLog.ConversationBrowser import ConversationBrowser
+from Applications.PromptLog.RecallPreview import preview_settings,preview_recall
+from ControlCenter.WebConstants import PROMPTLOG_TEST_ROUTE
 from ControlCenter.InstallationAuthentication import InstallationAuthentication
 from ControlCenter.FolderPicker import select_folder,select_unsloth_file
 from ControlCenter.Manual import module_manual
@@ -65,8 +67,15 @@ class Adapter:
                 self.document_page=DocumentPage(core("skills"));self.document_key=key
             return self.document_page
         self.skills_page=skills_page
+        def recall_options():
+            return preview_settings(self.installation.settings("promptlog",self.installation.load()))
+        def recall_preview(prompt,limit=None):
+            document=self.installation.load()
+            return preview_recall(self.installation.resource("promptlog",document),
+                self.installation.settings("promptlog",document),prompt,limit)
         # These are explicit HTTP contracts, not public Python method dispatch.
         self.gets={
+            PROMPTLOG_TEST_ROUTE:recall_options,
             "/status":lambda:self.controller.status(),
             "/tdx/current":lambda:core("tdx").content_map(),
             "/tdx/archive":lambda:core("tdx").archive(),
@@ -79,6 +88,7 @@ class Adapter:
             "/usage":lambda:read_calls(ROOT,page_size=usage_options(ROOT)["page_size"]),
         }
         self.posts={
+            PROMPTLOG_TEST_ROUTE:recall_preview,
             "/tdx/read":lambda task_id:core("tdx").read(task_id,history=True),
             "/tdx/preview":lambda task_id:core("tdx").archive(task_id),
             "/tdx/select":lambda task_id,expected_current_task_id:core("tdx").archive(task_id,confirm=True,expected_current_task_id=expected_current_task_id),

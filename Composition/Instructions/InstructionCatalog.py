@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from InstructionRelease import CATALOG_RELATIVE, SCHEMA_RELATIVE, publish_defaults, shipped_defaults
+from InstructionRelease import CATALOG_RELATIVE, SCHEMA_RELATIVE, publish_defaults, shipped_defaults, MERGE_DEFAULT
 from Toolbox.Database import Database
 from Toolbox.MCP.constants import MCP_FIELD_DESCRIPTIONS, MCP_FIELD_INSTRUCTIONS
 
@@ -58,7 +58,9 @@ class InstructionCatalog:
         self.database=Database(path)
 
     def ensure(self,source_root=None):
-        if self.database.path.is_file():return
+        if self.database.path.is_file():
+            if source_root is not None:self._upgrade_associative_recall_defaults(source_root)
+            return
         if source_root is not None:
             publish_defaults(self.database.path,source_root/SCHEMA_RELATIVE,shipped_defaults(source_root))
             return
@@ -66,6 +68,19 @@ class InstructionCatalog:
         try:self.database.create(script=schema,parents=True)
         except FileExistsError:
             if not self.database.path.is_file():raise
+
+    def _upgrade_associative_recall_defaults(self,source_root):
+        """Refresh only the two shipped PromptLog texts; preserve overrides."""
+        migration="promptlog-associative-recall-1.1"
+        with self.database.transaction() as db:
+            if db.select("instruction_migrations",where={"name":migration}):return
+        keys={("promptlog","instructions",""),("promptlog","tool","prompt_save")}
+        rows=[row for row in shipped_defaults(source_root) if row[:3] in keys]
+        if {row[:3] for row in rows}!=keys:raise ValueError("Missing PromptLog defaults.")
+        with self.database.transaction(write=True) as db:
+            if db.select("instruction_migrations",where={"name":migration}):return
+            db.execute_many(MERGE_DEFAULT,rows)
+            db.insert("instruction_migrations",{"name":migration})
 
     @staticmethod
     def _active(db,module):

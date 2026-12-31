@@ -1,5 +1,5 @@
 """Product conventions for the local OO application."""
-CONTROL_VERSION = "1.0.0"
+CONTROL_VERSION = "1.1.0"
 CONTROL_STATUS_RUNNING = "Running"
 CONTROL_STATUS_PORT_KEY = "port"
 CONTROL_STATUS_PORT_FORMAT = "{0}  {1}"
