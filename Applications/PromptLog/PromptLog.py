@@ -104,7 +104,19 @@ class PromptLog:
         with self.db.transaction(True) as tx:
             timestamp=utc();mid=self.append(tx,conversation_id,role,prompt,timestamp)
             sequence=tx.one(PROMPTLOG_MESSAGE_VIEW,where={PROMPTLOG_ID_FIELD:mid})[PROMPTLOG_SEQUENCE_FIELD]
-        return dict(id=mid,conversation_id=conversation_id,timestamp=timestamp,sequence=sequence)
+        result=dict(id=mid,conversation_id=conversation_id,timestamp=timestamp,sequence=sequence)
+        # Capture is already committed. Association failure must never turn a
+        # successful save into a retryable failure or duplicate the message.
+        if role=="user" and self.runtime is not None and self.settings.get("associative_recall",default=True):
+            try:
+                from Applications.Memory.MemoryAssociativeRecall import associations
+                leads=associations(self.runtime,prompt,mid,self.settings.integer("association_limit",minimum=1))
+                if leads:result["associations"]=leads
+            except Exception:
+                import logging
+                logging.getLogger(__name__).exception("Post-commit associative recall unavailable")
+                result["association_status"]="unavailable"
+        return result
 
     def read_prompts(self,conversation_id,pageNumber=PROMPTLOG_FIRST_PAGE):
         self.check_id(conversation_id)
