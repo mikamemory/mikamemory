@@ -5,6 +5,7 @@ const C = Object.freeze({
     ASSET: Object.freeze({
         DIAGNOSTICS: "/diagnostics.html",
         PROMPTLOG_CONVERSATIONS: "/promptlog-conversations.html",
+        PROMPTLOG_TEST: "/promptlog-test.html",
         TDX_CURRENT_TASK: "/tdx-current-task.html",
         TDX_TASK_ARCHIVE: "/tdx-task-archive.html",
         TDX_TASK_DETAIL: "/tdx-task-detail.html",
@@ -275,6 +276,7 @@ const C = Object.freeze({
         FILE_EXTENSION: /(?<=.)\.[^.]+$/,
         DISPLAY_WORD: /\b\w/g
     }),
+    PROMPT_TEST: Object.freeze({METHODS:Object.freeze({tags:"Tags",full_text:"Full text","tags+full_text":"Tags + full text",title:"Title"}),NO_TAGS:"None",DISABLED:"Associative recall is disabled in PromptLog settings.",NO_BODY:Object.freeze({title_limit:"Title matches filled the requested result count.",no_cues:"No meaningful search cues.",no_index:"The archive search index is unavailable."}),NO_FTS:"Full-text fallback not needed or no eligible cues.",NO_MATCHES:"No associations returned.",RESULTS_LABEL:"Ranked results",DEFAULT_PREFIX:"Normal PromptLog limit: ",QUERY_STATUS:"Testing prompt…"}),
     PAGE: Object.freeze({
         ADMINISTRATION: "Administration",
         DIAGNOSTICS: "Diagnostics",
@@ -287,6 +289,7 @@ const C = Object.freeze({
         MEMORY_CONTENT_MAP: "Memory Content Map",
         MEMORY_SEARCH: "Memory Search",
         PROMPT_LOG: "PromptLog",
+        PROMPTLOG_TEST: "Prompt Test",
         SKILLS: "Skills",
         SKILLS_CONTENT_MAP: "Skills Content Map",
         SKILLS_IMPORT: "Skills Import",
@@ -314,6 +317,7 @@ const C = Object.freeze({
         MEMORY_READ: "/memory/read",
         MEMORY_WINDOW_SEARCH: "/memory/window-search",
         PROMPTLOG_CONVERSATIONS: "/promptlog/conversations",
+        PROMPTLOG_TEST: "/promptlog/test",
         SERVICE_PREFIX: "/service/",
         SERVICE_RESTART: "/service/restart",
         SERVICE_START: "/service/start",

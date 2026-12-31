@@ -1,0 +1,32 @@
+<article id="prompt-test-page">
+  <h2>Prompt Test</h2>
+  <p class="muted">Simulate an incoming user prompt in a new conversation against your current Memory. Nothing is saved or reindexed.</p>
+  <form data-unit="form" onsubmit="submitPromptTest(event,this)">
+    <label for="prompt-test-prompt">Prompt</label>
+    <textarea id="prompt-test-prompt" name="prompt" rows="3" required placeholder="Enter a prompt to test recall"></textarea>
+    <div class="filter-bar">
+      <label>Result count <input name="limit" type="number" min="1" step="1" required></label>
+      <button type="submit">Test prompt</button>
+      <small data-unit="default-limit"></small>
+    </div>
+  </form>
+  <p data-unit="status" role="status"></p>
+  <section data-unit="results" hidden>
+    <fieldset>
+      <legend>Prompt analysis</legend>
+      <dl>
+        <dt>Generated tags</dt><dd data-unit="tags"></dd>
+        <dt>Search cues</dt><dd data-unit="cues"></dd>
+        <dt>Title candidates</dt><dd data-unit="title-count"></dd>
+        <dt>Tag candidates</dt><dd data-unit="tag-count"></dd>
+      </dl>
+      <h3>Full-text fallback</h3>
+      <p class="muted" data-unit="fts-note"></p>
+      <div class="json-table-wrap" data-unit="fts-wrap" hidden><table class="json-table" data-unit="fts-table"><thead><tr><th>Query</th><th>Matching units</th><th>Admitted to ranking</th></tr></thead><tbody></tbody></table></div>
+    </fieldset>
+    <h3 data-unit="heading">Ranked results</h3>
+    <p class="muted" data-unit="summary"></p>
+    <div class="json-table-wrap" data-unit="rank-wrap"><table class="json-table" data-unit="rank-table"><thead><tr><th>Rank</th><th>Method</th><th>Source</th><th>Tag cues</th><th>Full-text cues</th><th>Title cues</th><th>Date</th></tr></thead><tbody></tbody></table></div>
+    <template data-unit="rank-detail"><tr><td></td></tr></template>
+  </section>
+</article>
